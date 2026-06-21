@@ -1317,8 +1317,8 @@ document.addEventListener('DOMContentLoaded',boot);
 /* ---------- §5.5 DRINK & BOTTLE ART (cohesive inline SVG, tints by family) ---------- */
 const ART_C={teal:'#00F5D4',amber:'#FF9F1C',purple:'#9B5DE5',red:'#E94560',clear:'#bfe9ff'};
 function famForCategory(cat){
+  if(/white_rum|vodka|gin|tequila|clear/.test(cat))return 'teal';   // clear spirits first
   if(/whisky|rum|beer|brandy|oak/.test(cat))return 'amber';
-  if(/vodka|gin|tequila|clear/.test(cat))return 'teal';
   if(/wine|aperitif|premium/.test(cat))return 'purple';
   return 'teal';
 }
@@ -1417,7 +1417,19 @@ const PUB_MENU=[
   {name:"Aperol Spritz",order:"Aperol spritz",category:"aperitif",glass:"wine",abv:0.11,speed:60,odour:"low",portability:"high",flavour:{bitter:2,sour:1,clean:1},sdu:1.0},
   {name:"Espresso Martini",order:"Espresso martini",category:"vodka",glass:"coupe",abv:0.18,speed:120,odour:"med",portability:"low",flavour:{bitter:2,sweet:1,smooth:1},sdu:1.3},
   {name:"Negroni",order:"Negroni",category:"gin",glass:"rocks",abv:0.24,speed:60,odour:"med",portability:"low",flavour:{bitter:3,dry:1,smooth:1},sdu:1.3},
-  {name:"Moscow Mule",order:"Moscow mule, lots of lime",category:"vodka",glass:"highball",abv:0.10,speed:30,odour:"low",portability:"high",flavour:{sharp:2,sour:1,clean:1},sdu:1.1}
+  {name:"Moscow Mule",order:"Moscow mule, lots of lime",category:"vodka",glass:"highball",abv:0.10,speed:30,odour:"low",portability:"high",flavour:{sharp:2,sour:1,clean:1},sdu:1.1},
+  {name:"Whisky Sour",order:"Whisky sour, easy on the sugar",category:"whisky",glass:"coupe",abv:0.20,speed:90,odour:"med",portability:"low",flavour:{sour:2,smooth:1,smoky:1},sdu:1.2},
+  {name:"Daiquiri",order:"Daiquiri, no extra sugar",category:"rum",glass:"coupe",abv:0.20,speed:75,odour:"med",portability:"low",flavour:{sour:2,sweet:1,clean:1},sdu:1.2},
+  {name:"Mojito",order:"Mojito, extra mint and lime",category:"rum",glass:"highball",abv:0.12,speed:90,odour:"low",portability:"high",flavour:{sour:2,sweet:1,clean:2},sdu:1.1},
+  {name:"Cosmopolitan",order:"Cosmopolitan",category:"vodka",glass:"coupe",abv:0.20,speed:75,odour:"med",portability:"low",flavour:{sour:1,sweet:1,sharp:1},sdu:1.2},
+  {name:"Paloma",order:"Paloma with salt",category:"tequila",glass:"highball",abv:0.12,speed:30,odour:"low",portability:"high",flavour:{sour:2,sharp:1,clean:1},sdu:1.1},
+  {name:"Cuba Libre",order:"Cuba libre, fresh lime",category:"rum",glass:"highball",abv:0.12,speed:20,odour:"med",portability:"high",flavour:{sweet:2,sharp:1},sdu:1.1},
+  {name:"Tom Collins",order:"Tom Collins",category:"gin",glass:"highball",abv:0.12,speed:40,odour:"low",portability:"high",flavour:{sour:1,clean:2,dry:1},sdu:1.1},
+  {name:"Tequila Soda + Lime",order:"Tequila soda, fresh lime",category:"tequila",glass:"highball",abv:0.10,speed:20,odour:"low",portability:"high",flavour:{clean:3,sour:1},sdu:1.0},
+  {name:"Dark & Stormy",order:"Dark and stormy",category:"rum",glass:"highball",abv:0.12,speed:25,odour:"med",portability:"high",flavour:{sweet:1,sharp:2},sdu:1.2},
+  {name:"Gin Martini",order:"Dry gin martini",category:"gin",glass:"martini",abv:0.28,speed:60,odour:"med",portability:"low",flavour:{dry:3,clean:1,smooth:1},sdu:1.4},
+  {name:"Bourbon Neat",order:"Bourbon, neat",category:"whisky",glass:"rocks",abv:0.40,speed:15,odour:"high",portability:"low",flavour:{smoky:2,smooth:2},sdu:1.4},
+  {name:"Cognac",order:"Cognac, neat",category:"brandy",glass:"rocks",abv:0.40,speed:15,odour:"high",portability:"low",flavour:{smooth:2,smoky:1,bitter:1},sdu:1.4}
 ];
 function flavourPrefVector(){
   const f=state.profile.flavour, hi=v=>v/100*3, lo=v=>(100-v)/100*3;
@@ -1499,9 +1511,18 @@ const THEKA_CATALOG=[
   {brand:"Magic Moments Vodka",category:"vodka",abv:0.40,form:"screwcap",sizes:{quarter:230,half:450,full:880}},
   {brand:"Romanov Vodka",category:"vodka",abv:0.40,form:"screwcap",sizes:{quarter:160,half:320,full:600}},
   {brand:"Kingfisher Strong",category:"beer",abv:0.08,form:"can",sizes:{can:130,pint:160}},
-  {brand:"Sula Red Wine",category:"wine",abv:0.13,form:"cork",sizes:{full:750}}
+  {brand:"Sula Red Wine",category:"wine",abv:0.13,form:"cork",sizes:{full:750}},
+  {brand:"Imperial Blue Whisky",category:"whisky",abv:0.428,form:"screwcap",sizes:{quarter:170,half:330,full:650}},
+  {brand:"Officer's Choice Whisky",category:"whisky",abv:0.428,form:"screwcap",sizes:{quarter:150,half:300,full:580}},
+  {brand:"Signature Whisky",category:"whisky",abv:0.428,form:"cork",sizes:{quarter:340,half:670,full:1300}},
+  {brand:"Bacardi White Rum",category:"white_rum",abv:0.40,form:"screwcap",sizes:{quarter:300,half:600,full:1150}},
+  {brand:"Contessa Rum",category:"dark_rum",abv:0.428,form:"screwcap",sizes:{quarter:160,half:320,full:600}},
+  {brand:"Smirnoff Vodka",category:"vodka",abv:0.40,form:"screwcap",sizes:{quarter:330,half:650,full:1250}},
+  {brand:"Bira 91 (beer)",category:"beer",abv:0.05,form:"can",sizes:{can:140,pint:170}},
+  {brand:"Tuborg Strong (beer)",category:"beer",abv:0.08,form:"can",sizes:{can:130,pint:160}},
+  {brand:"Jacob's Creek Shiraz",category:"wine",abv:0.135,form:"cork",sizes:{full:1100}}
 ];
-const MIXERS=[{name:"Coca-Cola 500ml",price:40,for:["dark_rum","whisky"]},{name:"Sprite 500ml",price:40,for:["vodka"]},{name:"Soda 750ml",price:25,for:["whisky","vodka","gin"]},{name:"Tonic 300ml",price:60,for:["gin","vodka"]}];
+const MIXERS=[{name:"Coca-Cola 500ml",price:40,for:["dark_rum","whisky","white_rum"]},{name:"Sprite 500ml",price:40,for:["vodka","white_rum"]},{name:"Soda 750ml",price:25,for:["whisky","vodka","gin"]},{name:"Tonic 300ml",price:60,for:["gin","vodka"]},{name:"Thums Up 750ml",price:45,for:["dark_rum","whisky"]}];
 const ESSENTIALS={water:{name:"Water 1L",price:20},snack:{name:"Lay's Magic Masala (large)",price:20}};
 function thekaDarkAffinity(){ const f=state.profile.flavour; return (f.smokyClean<50?1:0)+(f.bitterSmooth>50?1:0)+(f.sweetDry>50?0.5:0); }
 function planTheka(budget,dest){
