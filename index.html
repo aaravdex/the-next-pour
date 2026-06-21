@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>The Next Pour</title>
+<style>
+/* ============================================================= LIQUID MOTION DESIGN SYSTEM */
+:root{
+  --bg:#0D0D11;
+  --amber:#FF9F1C; --teal:#00F5D4; --purple:#9B5DE5;
+  --accent:#00F5D4; --accent2:#FF9F1C; --glow:#00F5D4;
+  --glass:rgba(255,255,255,0.05); --glass2:rgba(255,255,255,0.07);
+  --hair:rgba(255,255,255,0.12); --hair2:rgba(255,255,255,0.06);
+  --txt:#F4F4F8; --muted:rgba(244,244,248,.58); --faint:rgba(244,244,248,.32);
+  --ease:cubic-bezier(.2,.85,.25,1); --spring:cubic-bezier(.34,1.56,.5,1);
+  --r:22px; --rs:14px;
+  --pad:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
+  font-size:16px; line-height:1.45; letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overscroll-behavior:none; touch-action:manipulation;
+}
+#fluid{position:fixed;inset:0;z-index:0;display:block}
+#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 30%,rgba(0,0,0,.55) 100%)}
+#grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+/* hero display face: condensed grotesque feel via system + tight tracking */
+.display{font-family:"Arial Narrow","Helvetica Neue Condensed",Impact,system-ui,sans-serif;
+  font-weight:800;letter-spacing:-.02em;line-height:.92}
+.neon{font-family:"Arial Narrow",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;
+  color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 70%,transparent),0 0 42px color-mix(in srgb,var(--accent) 35%,transparent)}
+
+/* ============================================================= APP / SCREENS */
+#app{position:relative;z-index:5;height:100%;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.screen{display:none;min-height:100%;padding:18px 16px calc(150px + var(--pad));
+  max-width:520px;margin:0 auto;animation:pourIn .6s var(--ease)}
+.screen.on{display:block}
+@keyframes pourIn{from{opacity:0;transform:translateY(26px) scale(.98);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:none}}
+.center{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+
+h1,h2,h3{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+.lead{color:var(--muted);font-size:15px;margin:8px 0 22px}
+.title{font-size:13vw;max-font-size:64px}
+@media(min-width:430px){.title{font-size:60px}}
+
+/* ============================================================= GLASS CARDS */
+.card{background:linear-gradient(160deg,var(--glass2),var(--glass));
+  border:1px solid var(--hair);border-top-color:rgba(255,255,255,.16);
+  border-radius:var(--r);padding:18px;margin:14px 0;position:relative;overflow:hidden;
+  backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 50px -28px rgba(0,0,0,.9)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(80% 50% at 50% -10%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%)}
+.card.lit{border-color:color-mix(in srgb,var(--accent) 40%,var(--hair));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 38px -10px color-mix(in srgb,var(--accent) 55%,transparent),0 20px 50px -28px #000}
+
+/* ============================================================= BUTTONS */
+.btn{appearance:none;border:1px solid var(--hair);background:var(--glass);color:var(--txt);
+  font:inherit;font-weight:700;border-radius:var(--rs);padding:15px 18px;width:100%;cursor:pointer;
+  transition:transform .18s var(--spring),box-shadow .25s,background .25s,border-color .25s;
+  display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,transparent),color-mix(in srgb,var(--accent2) 18%,transparent));
+  border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+  box-shadow:0 0 30px -8px color-mix(in srgb,var(--accent) 65%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.huge{min-height:80px;font-size:21px;border-radius:20px}
+.btn.ghost{background:transparent;border-color:var(--hair2);color:var(--muted);min-height:46px;font-weight:600}
+.btn.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--glass));
+  box-shadow:0 0 22px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn.danger{border-color:rgba(255,90,90,.5);color:#ff8e8e}
+.btn-row{display:flex;gap:10px}.btn-row .btn{width:auto;flex:1}
+.icon{font-size:22px;line-height:1}
+
+/* ============================================================= GRIDS / CHIPS */
+.grid{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.chip{border:1px solid var(--hair);background:var(--glass);border-radius:14px;padding:14px 8px;
+  text-align:center;cursor:pointer;transition:.2s var(--spring);font-weight:600;font-size:14px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;min-height:78px;justify-content:center;position:relative;overflow:hidden}
+.chip .em{font-size:26px}
+.chip:active{transform:scale(.93)}
+.chip.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--glass));
+  box-shadow:0 0 20px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+.chip.burn{opacity:.4;border-color:rgba(255,70,70,.6)}
+.chip.burn::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:40px;color:#ff4b4b;text-shadow:0 0 16px #ff4b4b;animation:burn .5s var(--ease)}
+@keyframes burn{from{transform:scale(2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--hair);background:var(--glass);font-size:13px;font-weight:600;margin:4px 4px 0 0;cursor:pointer}
+.pill.sel{border-color:var(--accent);color:var(--accent);box-shadow:0 0 16px -6px var(--accent)}
+
+/* ============================================================= STEPPER */
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--glass);border:1px solid var(--hair);border-radius:18px;padding:10px}
+.stepper button{width:58px;height:58px;border-radius:14px;border:1px solid var(--hair);
+  background:var(--glass2);color:var(--txt);font-size:30px;font-weight:700;cursor:pointer;transition:.15s var(--spring)}
+.stepper button:active{transform:scale(.9);border-color:var(--accent)}
+.stepper .val{font-size:30px;font-weight:800;flex:1;text-align:center}
+.stepper .val small{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.1em}
+
+/* ============================================================= SLIDERS */
+.slider{margin:16px 0}
+.slider .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;outline:none;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 70%,transparent),var(--accent2));}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+  background:#fff;border:3px solid var(--accent);cursor:pointer;box-shadow:0 0 18px var(--accent);transition:transform .1s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 18px var(--accent)}
+
+/* ============================================================= PROPORTION BARS */
+.prop{margin:8px 0}
+.prop .pl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;font-weight:600}
+.prop .track{height:12px;border-radius:999px;background:var(--hair2);overflow:hidden}
+.prop .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 0 14px -3px var(--accent);transition:width .9s var(--ease);width:0}
+
+/* ============================================================= HUD */
+#hud{position:fixed;top:0;left:0;right:0;z-index:30;display:none;align-items:center;gap:12px;
+  padding:calc(env(safe-area-inset-top,8px) + 8px) 14px 12px;
+  background:linear-gradient(180deg,rgba(13,13,17,.85),transparent);backdrop-filter:blur(8px)}
+#hud.on{display:flex}
+.hud-stats{display:flex;gap:14px;flex:1}
+.hud-stats b{font-family:"Arial Narrow",system-ui;font-size:23px;font-weight:800;display:block;color:var(--accent);line-height:1}
+.hud-stats span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hud-btn{border:1px solid var(--hair);background:var(--glass);color:var(--txt);border-radius:12px;
+  padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;gap:5px;align-items:center}
+.hud-btn.sos{border-color:color-mix(in srgb,var(--amber) 55%,transparent);color:var(--amber)}
+
+/* ============================================================= QUICKLOG FLOATING */
+#quicklog{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:12px;
+  padding:12px 14px calc(14px + var(--pad));max-width:520px;margin:0 auto;
+  background:linear-gradient(0deg,rgba(13,13,17,.92),transparent)}
+#quicklog.on{display:flex}
+.ql{flex:1;border-radius:18px;border:1px solid var(--hair);font-weight:800;font-size:17px;cursor:pointer;
+  padding:18px 8px;color:var(--txt);display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s var(--spring)}
+.ql:active{transform:scale(.95)}
+.ql small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.ql.drink{background:linear-gradient(135deg,color-mix(in srgb,var(--amber) 30%,transparent),transparent);
+  border-color:color-mix(in srgb,var(--amber) 50%,transparent);box-shadow:0 0 28px -10px var(--amber)}
+.ql.water{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 30%,transparent),transparent);
+  border-color:color-mix(in srgb,var(--teal) 55%,transparent);box-shadow:0 0 28px -10px var(--teal)}
+
+/* ============================================================= SHEET / MODAL */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(5,5,8,.6);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;animation:fade .25s}
+.scrim.on{display:flex}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:520px;background:linear-gradient(160deg,#16161d,#101015);
+  border:1px solid var(--hair);border-bottom:none;border-radius:26px 26px 0 0;padding:22px 18px calc(24px + var(--pad));
+  max-height:88vh;overflow-y:auto;animation:up .4s var(--spring)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:44px;height:5px;border-radius:999px;background:var(--hair);margin:-6px auto 16px}
+
+/* toast */
+#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%) translateY(-20px);z-index:60;
+  background:rgba(20,20,26,.95);border:1px solid var(--hair);border-radius:14px;padding:12px 18px;
+  font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.35s var(--spring);max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* shout mode */
+#shout{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:center;
+  background:#fff;color:#000;text-align:center;padding:30px;filter:brightness(1.1)}
+#shout.on{display:flex}
+#shout .order{font-family:"Arial Black",Impact,sans-serif;font-size:13vw;line-height:1.02;font-weight:900;letter-spacing:-.02em}
+#shout small{margin-top:26px;font-size:15px;color:#444;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+/* metronome orb */
+.orb{width:150px;height:150px;border-radius:50%;margin:14px auto;position:relative;
+  background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent) 45%,color-mix(in srgb,var(--accent) 30%,#000));
+  box-shadow:0 0 60px -6px var(--accent);animation:breathe var(--bpm,4s) ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.84);filter:brightness(.8)}50%{transform:scale(1.05);filter:brightness(1.25)}}
+
+/* timeline */
+.tl{position:relative;padding-left:6px;margin-top:10px}
+.tl .ev{display:flex;gap:12px;align-items:flex-start;padding:9px 0;position:relative}
+.tl .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);margin-top:4px;flex:none;box-shadow:0 0 10px var(--accent)}
+.tl .dot.tip{background:#ff5dcb;box-shadow:0 0 14px #ff5dcb;width:18px;height:18px}
+.tl .ev b{font-size:14px}.tl .ev span{font-size:12px;color:var(--muted);display:block}
+
+/* ============================================================= MOOD THEMING (app-wide) */
+body[data-mood=low]{--accent:#3FC9FF;--accent2:#00F5D4;--glow:#3FC9FF}
+body[data-mood=mid]{--accent:#FF9F1C;--accent2:#ffc266;--glow:#FF9F1C}
+body[data-mood=high]{--accent:#C77DFF;--accent2:#ff5dcb;--glow:#C77DFF}
+body[data-mood=high] .display,body[data-mood=high] h1{letter-spacing:-.045em;animation:pulseT 2.4s ease-in-out infinite}
+@keyframes pulseT{0%,100%{transform:none;text-shadow:0 0 20px var(--accent)}50%{transform:scale(1.015);text-shadow:0 0 34px var(--accent)}}
+body[data-mood=low] .card{animation:rainy 9s linear infinite}
+@keyframes rainy{0%{background-position:0 0}100%{background-position:0 60px}}
+
+/* ============================================================= MORNING DIM MODE */
+body[data-mode=morning]{--bg:#080705;--txt:#d9cdbd;--muted:rgba(217,205,189,.5);
+  --accent:#c98a3a;--accent2:#a86b2a;--glass:rgba(60,45,30,.18);--hair:rgba(180,150,110,.16)}
+body[data-mode=morning] #fluid{opacity:.35;filter:brightness(.5) saturate(.6)}
+body[data-mode=morning] #grain{opacity:.03}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.08s!important}
+  .screen{animation:none}
+}
+.hidden{display:none!important}
+.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:11.5px}
+.spaced{margin-top:14px}.tac{text-align:center}
+hr{border:none;border-top:1px solid var(--hair);margin:14px 0}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+a.link{color:var(--accent);text-decoration:none;font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+/* ===== v2 components ===== */
+.cross-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--txt);
+  background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--hair));
+  border-top-color:rgba(255,255,255,.16);border-radius:var(--r);padding:16px;margin:12px 0;position:relative;overflow:hidden;
+  backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 32px -12px color-mix(in srgb,var(--accent) 60%,transparent),0 18px 50px -30px #000;
+  transition:transform .18s var(--spring),box-shadow .25s}
+.cross-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(70% 50% at 18% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.cross-card:active{transform:scale(.97)}
+.cross-card .cross-art{flex:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
+.cross-card .cross-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cross-card .ct-h{font-size:20px;line-height:1.02}
+.cross-card .badge{align-self:flex-start}
+.rec-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.rec-art{flex:none}
+.alt-pick{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:10px 6px;border:1px solid var(--hair2);border-radius:12px}
+.act-stats{font-size:12.5px;color:var(--muted)}
+.badge-pop{animation:badgePop .6s var(--spring) both}
+@keyframes badgePop{0%{transform:scale(0) rotate(-18deg);opacity:0}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1;box-shadow:0 0 26px -8px var(--accent)}}
+</style>
+</head>
+<body data-mood="mid">
+<canvas id="fluid"></canvas>
+<div id="vignette"></div>
+<div id="grain"></div>
+
+<header id="hud">
+  <div class="hud-glass" id="hud-glass"></div>
+  <div class="hud-stats">
+    <div><b id="hud-sdu">0.0</b><span>drinks</span></div>
+    <div><b id="hud-water" style="color:var(--teal)">0</b><span>water</span></div>
+    <div><b id="hud-bac">.00</b><span>BAC est*</span></div>
+  </div>
+  <button class="hud-btn sos" id="hud-last">Last Call</button>
+</header>
+
+<main id="app"></main>
+
+<div id="quicklog">
+  <button class="ql drink" id="ql-drink">+1 Drink<small id="ql-drink-sub">last pour</small></button>
+  <button class="ql water" id="ql-water">+1 Water<small>clears the glass</small></button>
+</div>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"><div class="grab"></div><div id="sheet-body"></div></div></div>
+<div id="shout"><div class="order" id="shout-order"></div><small>Tap anywhere to close</small></div>
+<div id="toast"></div>
+
+<script>
+/* ===================================================================================
+   THE NEXT POUR — single-file client app. No build, no backend, offline-first.
+   §2 calibration engine first, then the Liquid Motion shell, then everything else.
+   =================================================================================== */
+"use strict";
+
+/* ---------- §2 CONFIG: the spine. Everything tweakable lives here. ---------- */
+const CONFIG = {
+  SDU_GRAMS: 14,            // 1 Standard Drink Unit = 14 g pure alcohol
+  ETHANOL_DENSITY: 0.789,   // g/ml
+  BURN_RATE: 0.015,         // %BAC metabolised per hour (conservative)
+  DARK_CONGENER_MULT: 1.5,  // hydration/hangover penalty for dark spirits
+  WIDMARK_R: { male: 0.68, female: 0.55, other: 0.615 },
+  // Indian serving formats (ml)
+  SERVINGS: {
+    peg_chhota: 30, peg_patiala: 60, quarter: 180, half: 375, full: 750,
+    beer_can: 500, beer_pint: 330, wine_pour: 150
+  },
+  ABV: { spirit: 0.428, strong_spirit: 0.428, beer: 0.05, strong_beer: 0.08, wine: 0.13, mixer: 0 },
+  SAFE_GAP_MIN: 45,         // sensible minimum minutes between drinks
+  WATER_ML: 250,            // a logged glass of water
+  TARGET_SDU_CAP: 10        // glass HUD "full" reference
+};
+
+/* ---------- §2 ENGINE ---------- */
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const f1 = n=>(Math.round(n*10)/10).toFixed(1);
+const f2 = n=>(Math.round(n*100)/100).toFixed(2);
+
+// SDU from any drink: volume(ml) × ABV(fraction) × density / 14g
+function sduFromVolume(ml, abvFraction){ return (ml * abvFraction * CONFIG.ETHANOL_DENSITY) / CONFIG.SDU_GRAMS; }
+function gramsFromSdu(sdu){ return sdu * CONFIG.SDU_GRAMS; }
+
+// Transparent Widmark — ROUGH ESTIMATE ONLY. Never legal clearance, never drive-safe.
+function widmarkBAC(grams, weightKg, sex, hoursElapsed){
+  const r = CONFIG.WIDMARK_R[sex] || CONFIG.WIDMARK_R.other;
+  const weightG = weightKg * 1000;
+  const b = (grams / (weightG * r)) * 100 - (CONFIG.BURN_RATE * hoursElapsed);
+  return Math.max(0, b);
+}
+// hours until BAC returns to ~0 (a "comedown" estimate)
+function hoursToSober(currentBAC){ return currentBAC<=0 ? 0 : currentBAC / CONFIG.BURN_RATE; }
+
+// Hangover severity 0-100. Explainable: volume + dark-congener weighting − hydration ± sensitivity.
+function hangoverScore({ sdu, darkSdu=0, water=0, sensitivity='normal', food=false }){
+  let raw = sdu * 7;                                            // base load
+  raw += darkSdu * 7 * (CONFIG.DARK_CONGENER_MULT - 1);        // dark spirit congener tax
+  raw -= water * 8;                                             // hydration pushes it down
+  if(food) raw -= 5;                                            // a snack slows absorption
+  if(sensitivity==='migraine') raw *= 1.35;                     // migraine-prone amplifies
+  if(sensitivity==='bulletproof') raw *= 0.78;                  // high tolerance dampens
+  return clamp(Math.round(raw), 0, 100);
+}
+function hangoverBand(h){
+  if(h<=18) return {name:'THE CLEAN GETAWAY', tag:'MINIMAL', cls:'teal'};
+  if(h<=40) return {name:'THE GENTLE GRAPE FOG', tag:'MILD', cls:'teal'};
+  if(h<=62) return {name:'THE FUZZY MORNING', tag:'MODERATE', cls:'amber'};
+  if(h<=80) return {name:'THE DEHYDRATED OAK SLAP', tag:'SEVERE', cls:'amber'};
+  return {name:'THE FULL SYSTEM REBOOT', tag:'BRUTAL', cls:'purple'};
+}
+
+/* drink-family → liquid colour (teal=clear/water, amber=whisky/beer/dark, purple=wine/premium) */
+const FAM = {
+  teal:{r:0,g:245,b:212}, amber:{r:255,g:159,b:28}, purple:{r:155,g:93,b:229}, red:{r:233,g:69,b:96}
+};
+
+/* ---------- §2 TEST HARNESS (?test) — proves the math behaves ---------- */
+function runTests(){
+  const out=[]; const ok=(c,m)=>out.push((c?'✅':'❌')+' '+m);
+  const q = sduFromVolume(CONFIG.SERVINGS.quarter, CONFIG.ABV.strong_spirit);
+  ok(Math.abs(q-4.34)<0.05, `Quarter (180ml @42.8%) = ${q.toFixed(3)} SDU ≈ 4.4`);
+  ok(Math.round(q*10)/10===4.3 || Math.round(q*10)/10===4.4, `Quarter rounds to 4.3–4.4`);
+  ok(Math.abs(sduFromVolume(60,0.428)-1.447)<0.01, `Patiala peg (60ml) = 1.45 SDU`);
+  ok(Math.abs(sduFromVolume(500,0.05)-1.409)<0.01, `Beer can (500ml @5%) = 1.41 SDU`);
+  const b0 = widmarkBAC(gramsFromSdu(1),70,'male',0);
+  ok(Math.abs(b0-0.0294)<0.001, `1 SDU, 70kg male, 0h → BAC ${b0.toFixed(4)}%`);
+  ok(widmarkBAC(gramsFromSdu(4),70,'male',6) < widmarkBAC(gramsFromSdu(4),70,'male',0), `BAC decays with time`);
+  ok(widmarkBAC(gramsFromSdu(2),60,'female',0) > widmarkBAC(gramsFromSdu(2),60,'male',0), `Lower r → higher BAC`);
+  const h1=hangoverScore({sdu:7.2,darkSdu:7.2,water:0,sensitivity:'normal'});
+  ok(h1>=70&&h1<=85, `5 dark pegs, no water → Hₛ ${h1} (severe band)`);
+  const h2=hangoverScore({sdu:7.2,darkSdu:7.2,water:5,sensitivity:'normal'});
+  ok(h2<h1, `Water lowers Hₛ (${h2} < ${h1})`);
+  ok(hoursToSober(0.06)===4, `0.06% BAC → ~4h to sober`);
+  out.forEach(l=>console.log(l));
+  return out;
+}
+
+/* ---------- STATE + persistence (active session only) ---------- */
+const KEY='nextpour_v1';
+function defaultState(){return{
+  profile:{ done:false, flavour:{sweetDry:50,sourSharp:50,bitterSmooth:50,smokyClean:50},
+    picks:[], blacklist:[], congener:'normal', weightKg:70, sex:'male', comfort:[] },
+  session:{ active:false, start:0, paradigm:null, location:'home', mood:5, target:2,
+    context:null, drinks:[], waters:0, food:false, lastDrink:null, party:[], sober:false, archived:false },
+  settings:{ haptics:true, sound:false }
+};}
+let state = load() || defaultState();
+function load(){ try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;} }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+function wipeNight(){
+  const keepProfile=state.profile;
+  state=defaultState(); state.profile=keepProfile; save();
+  toast('Tonight wiped — fresh glass.'); refreshUI(); go('cross');
+}
+
+/* ---------- derived totals ---------- */
+function totals(){
+  const s=state.session;
+  let sdu=0,darkSdu=0;
+  s.drinks.forEach(d=>{ sdu+=d.sdu; if(d.dark) darkSdu+=d.sdu; });
+  const grams=gramsFromSdu(sdu);
+  const hours = s.start? (Date.now()-s.start)/3.6e6 : 0;
+  const bac = widmarkBAC(grams, state.profile.weightKg, state.profile.sex, hours);
+  const live = hangoverScore({sdu,darkSdu,water:s.waters,sensitivity:state.profile.congener,food:s.food});
+  return {sdu,darkSdu,water:s.waters,grams,hours,bac,live};
+}
+
+/* ---------- DOM helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(tag,cls,html){const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2600);}
+
+/* ---------- HAPTICS (§3.5) — silent no-op when unsupported ---------- */
+const HAPTIC={tap:18,confirm:[14,40,16],warn:[60,40,60,40,140],heavy:[80,30,80],fizz:[8,12,8,12,8],water:[20,30,60]};
+function buzz(p){ if(!state.settings.haptics)return; try{navigator.vibrate&&navigator.vibrate(HAPTIC[p]||p);}catch(e){} }
+
+/* ---------- SOUND (§3.6) — Web Audio synth, off by default ---------- */
+const sfx=(()=>{ let ac;
+  const ctx=()=>{ if(!state.settings.sound)return null; try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();}catch(e){return null;} return ac; };
+  function tone(f,d,type='sine',g=.05,slide=.6){ const a=ctx(); if(!a)return; const o=a.createOscillator(),v=a.createGain();
+    o.type=type;o.frequency.value=f;v.gain.value=g;o.connect(v).connect(a.destination);o.start();
+    o.frequency.exponentialRampToValueAtTime(Math.max(40,f*slide),a.currentTime+d);
+    v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.stop(a.currentTime+d+.03); }
+  return{
+    pour:()=>{tone(170,.5,'sine',.06,.5);setTimeout(()=>tone(130,.4,'sine',.05,.6),100);},
+    clink:()=>tone(2300,.12,'triangle',.03,.5),
+    fizz:()=>{for(let i=0;i<9;i++)setTimeout(()=>tone(3000+Math.random()*2200,.05,'square',.006,.9),i*22);},
+    chime:()=>[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.7,'sine',.05,.9),i*120)),
+    warn:()=>{tone(300,.25,'sawtooth',.05,.7);setTimeout(()=>tone(220,.3,'sawtooth',.05,.7),180);},
+    water:()=>tone(900,.3,'sine',.04,.4)
+  };
+})();
+
+/* ---------- LIQUID MOTION fluid sim (§3.3) ---------- */
+const fluid=(()=>{
+  const cv=$('#fluid'),ctx=cv.getContext('2d');let W,H,DPR,t=0;
+  let tx=0,ty=0,ttx=0,tty=0; let col={...FAM.teal},tcol={...FAM.teal}; let bub=[];
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';}
+  function setColor(c){tcol={...c};}
+  function setTilt(x,y){ttx=clamp(x,-1.2,1.2);tty=clamp(y,-1,1);}
+  function frame(){
+    t+=reduced?.003:.016;
+    tx=lerp(tx,ttx,.05);ty=lerp(ty,tty,.05);
+    if(!reduced){ttx*=.98;tty*=.98;} // settle
+    col.r=lerp(col.r,tcol.r,.03);col.g=lerp(col.g,tcol.g,.03);col.b=lerp(col.b,tcol.b,.03);
+    const R=col.r|0,G=col.g|0,B=col.b|0;
+    ctx.clearRect(0,0,W,H);
+    const base=H*0.6+ty*H*0.12, amp=(reduced?5:17)*DPR;
+    const grd=ctx.createLinearGradient(0,base-amp*5,0,H);
+    grd.addColorStop(0,`rgba(${R},${G},${B},.08)`);
+    grd.addColorStop(.5,`rgba(${R},${G},${B},.15)`);
+    grd.addColorStop(1,`rgba(${R*.35|0},${G*.35|0},${B*.35|0},.30)`);
+    ctx.beginPath();ctx.moveTo(0,H);
+    for(let x=0;x<=W;x+=10*DPR){const nx=x/W;
+      const y=base+Math.sin(nx*6+t)*amp+Math.sin(nx*13-t*1.4)*amp*.4+tx*(nx-.5)*H*.2;
+      ctx.lineTo(x,y);}
+    ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=grd;ctx.fill();
+    ctx.strokeStyle=`rgba(${R},${G},${B},.45)`;ctx.lineWidth=1.4*DPR;ctx.stroke();
+    if(!reduced&&Math.random()<.07)bub.push({x:Math.random()*W,y:H,r:(3+Math.random()*9)*DPR,v:(.4+Math.random()*1.1)*DPR});
+    ctx.globalCompositeOperation='lighter';
+    bub.forEach(b=>{b.y-=b.v;ctx.beginPath();ctx.arc(b.x+tx*46*DPR,b.y,b.r,0,7);ctx.fillStyle=`rgba(${R},${G},${B},.09)`;ctx.fill();});
+    bub=bub.filter(b=>b.y>base-amp*2);
+    ctx.globalCompositeOperation='source-over';
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+  return{setColor,setTilt};
+})();
+
+/* tilt inputs: gyroscope (§3.3) with pointer fallback on desktop */
+function enableMotion(){
+  const handler=e=>{ const g=e.gamma||0,b=e.beta||0; fluid.setTilt(g/40,(b-35)/45); };
+  if(typeof DeviceOrientationEvent!=='undefined' && DeviceOrientationEvent.requestPermission){
+    DeviceOrientationEvent.requestPermission().then(p=>{ if(p==='granted'){addEventListener('deviceorientation',handler);toast('Motion on — tilt me.');}else toast('No motion — ambient slosh on.');}).catch(()=>{});
+  } else if(window.DeviceOrientationEvent){ addEventListener('deviceorientation',handler); }
+}
+addEventListener('pointermove',e=>{ if(matchMedia('(pointer:fine)').matches) fluid.setTilt((e.clientX/innerWidth-.5)*1.4,(e.clientY/innerHeight-.5)); });
+
+/* ---------- GLASS HUD (§3.4) — fills + colours + water clears it ---------- */
+function glassSVG(){
+  return `<svg viewBox="0 0 60 84" width="40" height="56" aria-label="tonight's glass">
+    <defs><clipPath id="gc"><path d="M13 8 H47 L43 76 Q43 80 39 80 H21 Q17 80 17 76 Z"/></clipPath>
+    <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".95"/>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity=".55"/></linearGradient></defs>
+    <g clip-path="url(#gc)"><rect id="gfill" x="0" y="84" width="60" height="84" fill="url(#gg)"/>
+      <ellipse id="gbloom" cx="30" cy="80" rx="0" ry="0" fill="#fff" opacity="0"/></g>
+    <path d="M13 8 H47 L43 76 Q43 80 39 80 H21 Q17 80 17 76 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>
+    <ellipse cx="30" cy="8" rx="17" ry="3" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/></svg>`;
+}
+function renderGlass(){
+  const host=$('#hud-glass'); if(!host)return; if(!host.dataset.init){host.innerHTML=glassSVG();host.dataset.init=1;}
+  const t=totals(); const ratio=clamp(t.sdu/CONFIG.TARGET_SDU_CAP,0,1);
+  const top=78-ratio*70; const fill=$('#gfill',host); if(!fill)return;
+  fill.setAttribute('y',top);
+  // §3.4 colour reflects the night's drinks; logging water lightens/clears the glass
+  const c=contextColor();
+  fill.setAttribute('fill',`rgb(${c.r|0},${c.g|0},${c.b|0})`);
+}
+function bloomGlass(){ const b=$('#gbloom'); if(!b)return; b.setAttribute('opacity','.5');b.setAttribute('rx','2');b.setAttribute('ry','2');
+  let r=2;const id=setInterval(()=>{r+=3;b.setAttribute('rx',r);b.setAttribute('ry',r);b.setAttribute('opacity',Math.max(0,.5-r/60));if(r>30){clearInterval(id);b.setAttribute('opacity',0);}},16); }
+
+/* context colour from drinks + water (drives fluid + glass + accents subtly) */
+function contextColor(){
+  const s=state.session; let acc={r:0,g:245,b:212},wsum=0,csum=0;
+  let mix={r:0,g:0,b:0},n=0;
+  s.drinks.forEach(d=>{const f=FAM[d.fam]||FAM.teal;mix.r+=f.r;mix.g+=f.g;mix.b+=f.b;n++;});
+  if(n){mix.r/=n;mix.g/=n;mix.b/=n;acc=mix;}
+  // water lightens
+  const wr=clamp(s.waters/Math.max(1,n+s.waters),0,.6);
+  acc={r:lerp(acc.r,210,wr),g:lerp(acc.g,245,wr),b:lerp(acc.b,235,wr)};
+  return acc;
+}
+
+/* ---------- MOOD theming app-wide (§3.7) ---------- */
+function applyMood(){ const m=state.session.mood; document.body.dataset.mood = m<=3?'low':m<=7?'mid':'high'; }
+
+/* ---------- central refresh ---------- */
+function refreshUI(){
+  const active=state.session.active;
+  $('#hud').classList.toggle('on',active);
+  $('#quicklog').classList.toggle('on',active);
+  if(active){
+    const t=totals();
+    $('#hud-sdu').textContent=f1(t.sdu);
+    $('#hud-water').textContent=t.water;
+    $('#hud-bac').textContent=f2(t.bac).replace(/^0/,'');
+    const sub=$('#ql-drink-sub'); if(sub)sub.textContent=state.session.lastDrink?state.session.lastDrink.name.slice(0,14):'pick a pour';
+    renderGlass();
+  }
+  applyMood();
+  fluid.setColor(contextColor());
+  save();
+}
+
+/* ---------- ROUTER ---------- */
+const screens={};
+function defScreen(id,renderFn){screens[id]=renderFn;}
+function go(id,opt){
+  const app=$('#app'); app.innerHTML='';
+  const sec=el('section','screen on'); sec.id='screen-'+id; app.appendChild(sec);
+  (screens[id]||(()=>sec.innerHTML='<p class="muted">…</p>'))(sec,opt||{});
+  app.scrollTop=0; refreshUI();
+}
+
+/* ---------- logging (used by quicklog + paradigms) ---------- */
+function startSession(paradigm,location){
+  const s=state.session;
+  if(!s.active){ s.active=true; s.start=Date.now(); }
+  s.paradigm=paradigm; if(location)s.location=location; save(); refreshUI();
+}
+function logDrink(d){ // {name, ml, abv, fam, dark, base}
+  const s=state.session; if(!s.active)startSession(s.paradigm||'home');
+  const sdu=sduFromVolume(d.ml,d.abv);
+  const entry={...d,sdu,t:Date.now(),mood:s.mood};
+  // §10 switch warning — compare to previous
+  const prev=s.drinks[s.drinks.length-1];
+  s.drinks.push(entry); s.lastDrink=d; save();
+  buzz(d.dark?'heavy':'tap'); d.fam==='teal'?sfx.clink():sfx.pour(); bloomGlass();
+  refreshUI();
+  if(prev){
+    if(!prev.dark && d.dark) switchWarn('Clear → dark spirit. Congeners climb here — maybe sip a water with this one.');
+    else if(prev.base==='grape'&&d.base!=='grape') switchWarn('Grape → grain. Classic place a night turns. One water buys you tomorrow.');
+    else if(prev.base!=='grape'&&d.base==='grape') switchWarn('Grain → grape. Mixing families is a known headache-maker — pace it.');
+  }
+  return entry;
+}
+function logWater(){ const s=state.session; if(!s.active)startSession(s.paradigm||'home');
+  s.waters++; save(); buzz('water'); sfx.water();
+  const before=totals().live; bloomGlass(); refreshUI();
+  toast('💧 Tomorrow just got softer.'); }
+function undoLast(){ const s=state.session; if(s.drinks.length){s.drinks.pop();s.lastDrink=s.drinks.length?s.drinks[s.drinks.length-1]:null;}
+  else if(s.waters>0)s.waters--; save();refreshUI();toast('Undone.'); }
+function switchWarn(msg){ openSheet(`<h3 class="display" style="font-size:24px">Heads up 👀</h3><p class="lead">${msg}</p><button class="btn primary" onclick="closeSheet()">Got it</button>`); }
+
+/* ---------- sheet ---------- */
+function openSheet(html){ $('#sheet-body').innerHTML=html; $('#scrim').classList.add('on'); }
+function closeSheet(){ $('#scrim').classList.remove('on'); }
+$('#scrim').addEventListener('click',e=>{ if(e.target.id==='scrim')closeSheet(); });
+
+/* ---------- §2 literacy popover ---------- */
+function openLiteracy(){ openSheet(`
+  <h3 class="display" style="font-size:26px">Know your pour</h3>
+  <p class="lead">Quick literacy so the numbers mean something.</p>
+  <div class="card"><b>What's a "standard drink"?</b><p class="small muted">14 g of pure alcohol. That's roughly one 30ml chhota peg of strong spirit, a 330ml beer, or a small glass of wine.</p></div>
+  <div class="card"><b>What's a peg / quarter?</b><p class="small muted">Chhota peg = 30ml · Patiala = 60ml · Quarter = 180ml (≈ 4.4 standard drinks of 42.8% spirit).</p></div>
+  <div class="card lit"><b>About the BAC number</b><p class="small muted">It's a <b>rough Widmark estimate</b> from your weight & time — <b>not legal clearance and never a green light to drive.</b> Bodies vary wildly. When in doubt, don't drive.</p></div>
+  <button class="btn primary" onclick="closeSheet()">Got it</button>`); }
+
+/* ---------- §14 LAST CALL get-home-safe ---------- */
+$('#hud-last').addEventListener('click',openLastCall);
+function openLastCall(){
+  const t=totals(); const hrs=hoursToSober(t.bac);
+  openSheet(`
+  <h3 class="display" style="font-size:30px">Last Call 🚕</h3>
+  <p class="lead">One thumb, you're sorted. The best thing this app does.</p>
+  ${t.bac>0.02?`<div class="card lit small">Rough BAC ~${f2(t.bac)}% — likely <b>~${Math.ceil(hrs)}h</b> until near zero. <b>Not drive-safe.</b> Get a ride.</div>`:''}
+  <a class="btn primary" href="https://m.uber.com/looking" target="_blank" rel="noopener">🚗 Book a cab home</a>
+  <a class="btn" style="margin-top:10px" href="https://book.olacabs.com/" target="_blank" rel="noopener">🛺 Open Ola</a>
+  <a class="btn" style="margin-top:10px" href="sms:?&body=${encodeURIComponent("Heading home now — will text when I'm in. 💛")}">💬 Text "heading home" to someone</a>
+  <hr>
+  <div class="card"><b style="color:var(--amber)">If a friend can't be woken</b>
+  <p class="small muted">Don't wait it out. Call <b>112</b> (India emergency). Lay them on their side, stay with them.</p>
+  <a class="btn danger" style="margin-top:8px" href="tel:112">📞 Call 112</a></div>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Close</button>`);
+}
+
+/* ---------- quicklog wiring ---------- */
+$('#ql-drink').addEventListener('click',()=>{ const last=state.session.lastDrink;
+  if(last){ logDrink(last); } else { openQuickPick(); } });
+$('#ql-water').addEventListener('click',logWater);
+function openQuickPick(){ openSheet(`<h3 class="display" style="font-size:24px">Quick log a drink</h3>
+  <div class="grid g2" style="margin-top:12px">
+  ${quickDrinks().map((d,i)=>`<div class="chip" onclick='QL(${i})'><span class="em">${d.em}</span>${d.name}<small class="tiny muted">${f1(sduFromVolume(d.ml,d.abv))} SDU</small></div>`).join('')}
+  </div>`); }
+function quickDrinks(){return[
+  {name:'Whisky peg',em:'🥃',ml:60,abv:.428,fam:'amber',dark:true,base:'grain'},
+  {name:'Beer (can)',em:'🍺',ml:500,abv:.05,fam:'amber',dark:false,base:'grain'},
+  {name:'Vodka/Gin',em:'🍸',ml:60,abv:.428,fam:'teal',dark:false,base:'grain'},
+  {name:'Rum & cola',em:'🥤',ml:60,abv:.428,fam:'amber',dark:true,base:'cane'},
+  {name:'Wine',em:'🍷',ml:150,abv:.13,fam:'purple',dark:true,base:'grape'},
+  {name:'Cocktail',em:'🍹',ml:80,abv:.20,fam:'purple',dark:false,base:'mix'}
+];}
+window.QL=i=>{ logDrink(quickDrinks()[i]); closeSheet(); };
+
+/* expose for inline handlers */
+Object.assign(window,{go,logDrink,logWater,undoLast,openSheet,closeSheet,openLastCall,openLiteracy,wipeNight,enableMotion,startSession,toast,buzz});
+
+/* ===================================================================================
+   SCREEN MODULES below (added incrementally). Hoisted renderers register via defScreen.
+   =================================================================================== */
+/* ---------- SPLASH ---------- */
+defScreen('splash',(s)=>{
+  s.classList.add('center');
+  s.innerHTML=`
+    <div style="text-align:center">
+      <div class="eyebrow">A wingman who gets you home</div>
+      <h1 class="title neon">THE<br>NEXT<br>POUR</h1>
+      <p class="lead">Part bartender, part pacer, part morning-after oracle. Runs on your phone, offline, nothing leaves the device.</p>
+      <button class="btn primary huge" id="sp-start">Mix my Flavour DNA</button>
+      <button class="btn ghost spaced" id="sp-skip">Skip — just take me in</button>
+      <button class="btn ghost" id="sp-motion" style="margin-top:8px">📱 Enable motion (tilt the liquid)</button>
+      <p class="tiny muted spaced">BAC is a rough estimate, never drive-clearance. <a class="link" onclick="openLiteracy()">What's a peg?</a></p>
+    </div>`;
+  $('#sp-start',s).onclick=()=>{buzz('tap');sfx.clink();go('onboard');};
+  $('#sp-skip',s).onclick=()=>{state.profile.done=true;save();go('cross');};
+  $('#sp-motion',s).onclick=()=>{buzz('tap');enableMotion();};
+});
+
+/* ---------- §5 FLAVOUR DNA ONBOARDING ---------- */
+const ONB={
+  flavourAxes:[['Sweet','Dry','sweetDry'],['Sour','Sharp','sourSharp'],['Bitter','Smooth','bitterSmooth'],['Smoky','Clean','smokyClean']],
+  triggers:[['☕ Black Coffee','🥤 Milkshake'],['🍋 Lemon Slices','🥭 Ripe Mango'],['🫒 Briny Olive','🍯 Honey'],['🌶️ Fiery Chilli','🧊 Cool Cucumber']],
+  blacklist:[['Gin','🌿'],['Tequila','🌵'],['Whisky','🥃'],['Rum','🏴‍☠️'],['Vodka','🥔'],['Beer','🍺'],['Wine','🍇'],['Coriander','🌱'],['Mint','🍃'],['Anise','⭐'],['Coconut','🥥'],['Coffee','☕']],
+  comfort:['Kingfisher Premium','Old Monk & Coke','Jameson Neat','Sula Red','Bira White','Smirnoff & Soda','Breezer','Long Island','Negroni','Whisky Sour','Gin & Tonic','Beer (any)']
+};
+defScreen('onboard',(s,opt)=>{
+  let step=opt.step||0; const total=6;
+  const p=state.profile;
+  const wrap=el('div'); s.appendChild(wrap);
+  function header(t,sub){return `<div class="eyebrow">Flavour DNA · ${step+1}/${total}</div><h2 class="display" style="font-size:34px">${t}</h2><p class="lead">${sub}</p>`;}
+  function nav(nextLabel='Next',valid=true){
+    const n=el('div','btn-row spaced');
+    if(step>0){const b=el('button','btn ghost','Back');b.onclick=()=>go('onboard',{step:step-1});n.appendChild(b);}
+    const f=el('button','btn primary',nextLabel);f.onclick=()=>{ if(step<total-1)go('onboard',{step:step+1}); else {p.done=true;save();sfx.chime();go('cross');toast('Flavour DNA locked in 🔒');} };
+    n.appendChild(f); return n;
+  }
+  if(step===0){ // flavour matrix
+    wrap.innerHTML=header('Your palate','Slide to taste. Live haptic ticks.');
+    ONB.flavourAxes.forEach(([a,b,k])=>{
+      const d=el('div','slider');d.innerHTML=`<div class="lab"><span>${a}</span><span>${b}</span></div>`;
+      const r=el('input');r.type='range';r.min=0;r.max=100;r.value=p.flavour[k];
+      r.oninput=()=>{p.flavour[k]=+r.value;if(r.value%10==0)buzz('tap');save();};
+      d.appendChild(r);wrap.appendChild(d);
+    });
+    wrap.appendChild(nav());
+  } else if(step===1){ // visual triggers
+    wrap.innerHTML=header('Taste triggers','Tap your gut pick — no wrong answers.');
+    const g=el('div','grid');g.style.gap='12px';
+    ONB.triggers.forEach((pair,i)=>{
+      const row=el('div','grid g2');
+      pair.forEach((opt,j)=>{const c=el('div','chip',`<span class="em">${opt.split(' ')[0]}</span>${opt.split(' ').slice(1).join(' ')}`);
+        if(p.picks[i]===j)c.classList.add('sel');
+        c.onclick=()=>{p.picks[i]=j;buzz('tap');sfx.clink();save();go('onboard',{step:1});};row.appendChild(c);});
+      g.appendChild(row);
+    });
+    wrap.appendChild(g);wrap.appendChild(nav());
+  } else if(step===2){ // blacklist — burn this bottle
+    wrap.innerHTML=header('Never-Ever list','Tap to torch what you won\'t touch tonight.');
+    const g=el('div','grid g3');
+    ONB.blacklist.forEach(([name,em])=>{const c=el('div','chip',`<span class="em">${em}</span>${name}`);
+      if(p.blacklist.includes(name))c.classList.add('burn');
+      c.onclick=()=>{const i=p.blacklist.indexOf(name);if(i<0){p.blacklist.push(name);buzz('warn');sfx.warn();}else p.blacklist.splice(i,1);save();go('onboard',{step:2});};g.appendChild(c);});
+    wrap.appendChild(g);wrap.appendChild(nav());
+  } else if(step===3){ // congener sensitivity
+    wrap.innerHTML=header('Morning sensitivity','How do you wake after red wine or dark rum?');
+    [['bulletproof','🟢 Bulletproof','Heavy congeners barely touch me.'],
+     ['normal','🟡 Average','Standard human. Depends on the night.'],
+     ['migraine','🔴 Migraine-Prone','Dark rum & cheap red wreck me — filter them out when I\'m pacing high.']].forEach(([v,t,d])=>{
+      const b=el('button','btn '+(p.congener===v?'sel':''),`<div style="text-align:left;width:100%"><b>${t}</b><br><span class="small muted">${d}</span></div>`);
+      b.style.minHeight='66px';b.onclick=()=>{p.congener=v;buzz('tap');save();go('onboard',{step:3});};wrap.appendChild(b);});
+    wrap.appendChild(nav());
+  } else if(step===4){ // body stats
+    wrap.innerHTML=header('For the BAC math','Used only for your local estimate. Never leaves the device. Skip = conservative defaults.');
+    const w=el('div','slider');w.innerHTML=`<div class="lab"><span>Weight</span><span id="wv">${p.weightKg} kg</span></div>`;
+    const wr=el('input');wr.type='range';wr.min=40;wr.max=130;wr.value=p.weightKg;wr.oninput=()=>{p.weightKg=+wr.value;$('#wv').textContent=wr.value+' kg';save();};w.appendChild(wr);wrap.appendChild(w);
+    const sx=el('div');sx.innerHTML='<div class="lab small muted" style="margin:10px 0 6px">Metabolism profile (sets Widmark r)</div>';
+    const row=el('div','btn-row');
+    [['male','Male'],['female','Female'],['other','Average']].forEach(([v,t])=>{const b=el('button','btn '+(p.sex===v?'sel':''),t);b.onclick=()=>{p.sex=v;save();go('onboard',{step:4});};row.appendChild(b);});
+    sx.appendChild(row);wrap.appendChild(sx);
+    const skip=el('button','btn ghost spaced','Skip — use 70kg defaults');skip.onclick=()=>{p.weightKg=70;p.sex='other';save();go('onboard',{step:5});};wrap.appendChild(skip);
+    wrap.appendChild(nav());
+  } else { // comfort drinks
+    wrap.innerHTML=header('Your top 3 comforts','Anchor the algorithm to what you already love.');
+    const g=el('div');ONB.comfort.forEach(name=>{const pill=el('span','pill '+(p.comfort.includes(name)?'sel':''),name);
+      pill.onclick=()=>{const i=p.comfort.indexOf(name);if(i<0){if(p.comfort.length>=3){toast('Pick your top 3 — untap one first.');return;}p.comfort.push(name);buzz('tap');}else p.comfort.splice(i,1);save();go('onboard',{step:5});};g.appendChild(pill);});
+    wrap.appendChild(g);
+    wrap.appendChild(el('p','tiny muted spaced',`${p.comfort.length}/3 chosen`));
+    wrap.appendChild(nav('Finish — let\'s go'));
+  }
+});
+
+/* ---------- §6 CROSSROADS ---------- */
+defScreen('cross',(s)=>{
+  const t=totals();
+  s.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:${state.session.active?'58px':'4px'}">
+      <div><div class="eyebrow" style="margin:0">Tonight</div><h2 class="display" style="font-size:30px">Where are we?</h2></div>
+      <button class="hud-btn" onclick="openMenu()">⚙︎</button>
+    </div>
+    <p class="lead">Three roads. Each pours into its own flow.</p>
+    <div class="card lit" id="c-home" style="--accent:var(--amber)">
+      <div class="badge" style="color:var(--amber)">Home Paradigm</div>
+      <h3 class="display" style="font-size:30px;margin-top:6px">🏠 The Living Room Mixologist</h3>
+      <p class="small muted">Resourceful · Chaotic · Personal — built from whatever's on your counter.</p></div>
+    <div class="card lit" id="c-pub" style="--accent:var(--teal)">
+      <div class="badge" style="color:var(--teal)">Pub Paradigm</div>
+      <h3 class="display" style="font-size:30px;margin-top:6px">🍻 The Social Lubricant</h3>
+      <p class="small muted">Fast-Paced · Social · Standardised — order smart in a loud room.</p></div>
+    <div class="card lit" id="c-theka" style="--accent:var(--purple)">
+      <div class="badge" style="color:var(--purple)">Theka Paradigm</div>
+      <h3 class="display" style="font-size:30px;margin-top:6px">🍾 Bang-for-Buck, Honestly</h3>
+      <p class="small muted">Retail-optimised — exact basket, water & snack baked in.</p></div>
+    <div class="btn-row spaced">
+      <button class="btn ghost" onclick="go('group')">👥 Round Table</button>
+      <button class="btn ghost" onclick="go('sober')">🚗 Sober Mode</button>
+    </div>
+    ${state.session.active?`<button class="btn primary spaced" onclick="go('night')">🌙 Lock it in / Heading to bed</button>`:''}
+  `;
+  $('#c-home',s).onclick=()=>{buzz('tap');sfx.pour();startSession('home','home');go('home');};
+  $('#c-pub',s).onclick=()=>{buzz('tap');sfx.pour();startSession('pub','pub');go('pub');};
+  $('#c-theka',s).onclick=()=>{buzz('tap');sfx.pour();startSession('theka','theka');go('theka');};
+});
+function openMenu(){ openSheet(`
+  <h3 class="display" style="font-size:26px">Settings</h3>
+  <label class="btn" style="justify-content:space-between"><span>Haptics</span><input type="checkbox" ${state.settings.haptics?'checked':''} onchange="state.settings.haptics=this.checked;save();buzz('tap')"></label>
+  <label class="btn" style="justify-content:space-between;margin-top:8px"><span>Sound (pours, fizz, chime)</span><input type="checkbox" ${state.settings.sound?'checked':''} onchange="state.settings.sound=this.checked;save();sfx.clink()"></label>
+  <button class="btn spaced" onclick="closeSheet();go('onboard')">🔄 Redo my Flavour DNA</button>
+  <button class="btn" style="margin-top:8px" onclick="openLiteracy()">📖 What's a peg / standard drink?</button>
+  <hr>
+  <button class="btn danger" onclick="if(confirm('Wipe tonight\\'s session? Your Flavour DNA stays.'))wipeNight()">🗑️ Start fresh / Wipe tonight</button>
+  <button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Close</button>`); }
+window.openMenu=openMenu;
+
+/* ---------- §7 HOME PARADIGM ---------- */
+const HOME={
+  bases:[['Vodka','🍸','teal',false,'grain'],['Whisky','🥃','amber',true,'grain'],['Gin','🍶','teal',false,'grain'],['White Rum','🥥','teal',false,'cane'],['Dark Rum','🏴‍☠️','amber',true,'cane'],['Brandy','🍷','amber',true,'grape']],
+  mixersStd:['Tonic','Cola','Soda'],
+  mixersDesp:['Lemons','Oranges','Green Tea','Honey','Coffee powder','Ginger ale','Ice water'],
+  fills:['Full','Half','Dregs']
+};
+function homeState(){ return state.session._home || (state.session._home={cabinet:{},mixers:[],recipe:null}); }
+defScreen('home',(s)=>{
+  const h=homeState(); s.style.paddingTop='96px';
+  s.innerHTML=`<div class="eyebrow">Home Paradigm</div><h2 class="display" style="font-size:34px">The Living Room Mixologist</h2>
+    <p class="lead">Tap what's actually on the counter.</p>`;
+  // cabinet grid
+  const cab=el('div','grid g3'); HOME.bases.forEach(([name,em,fam,dark,base])=>{
+    const cur=h.cabinet[name]; const c=el('div','chip'+(cur?' sel':''),`<span class="em">${em}</span>${name}<small class="tiny" style="color:var(--accent)">${cur||'tap'}</small>`);
+    if(state.profile.blacklist.includes(name))c.classList.add('burn');
+    c.onclick=()=>{ const order=[null,'Full','Half','Dregs']; const idx=order.indexOf(cur||null); h.cabinet[name]=order[(idx+1)%4]; if(!h.cabinet[name])delete h.cabinet[name]; buzz('tap');save();go('home'); };
+    cab.appendChild(c);
+  });
+  s.appendChild(sectionCard('🍾 The Liquor Cabinet',cab));
+  // mixers
+  const mx=el('div');
+  mx.innerHTML='<div class="small muted" style="margin-bottom:6px">Standard</div>';
+  const std=el('div'); HOME.mixersStd.forEach(m=>std.appendChild(mixPill(m,h)));
+  mx.appendChild(std);
+  mx.innerHTML+='<div class="small muted" style="margin:12px 0 6px">Desperate kitchen accents</div>';
+  const dsp=el('div'); HOME.mixersDesp.forEach(m=>dsp.appendChild(mixPill(m,h)));
+  mx.appendChild(dsp);
+  s.appendChild(sectionCard('🧊 Mixers & Accents',mx));
+  // tally
+  const tally=el('div','stepper');
+  tally.innerHTML=`<button onclick="stepDrinks(-1)">−</button><div class="val">${totals().sdu>0?f1(totals().sdu):'0'}<small>DRINKS IN (SDU)</small></div><button onclick="stepDrinks(1)">+</button>`;
+  s.appendChild(sectionCard('📊 Current Tally',tally));
+  // mood + target
+  s.appendChild(moodSlider());
+  s.appendChild(targetScale());
+  // generate
+  const gen=el('button','btn primary huge spaced','🍹 Pour me a recipe'); gen.onclick=()=>{buzz('tap');sfx.pour();h.recipe=makeRecipe();save();go('home');};
+  s.appendChild(gen);
+  if(h.recipe) s.appendChild(recipeCard(h.recipe));
+});
+function mixPill(m,h){ const p=el('span','pill'+(h.mixers.includes(m)?' sel':''),m);
+  p.onclick=()=>{const i=h.mixers.indexOf(m);if(i<0)h.mixers.push(m);else h.mixers.splice(i,1);buzz('tap');save();go('home');};return p; }
+function sectionCard(title,node){ const c=el('div','card'); c.appendChild(el('h3','display',title)); c.querySelector('h3').style.fontSize='20px'; c.appendChild(node); return c; }
+window.stepDrinks=d=>{ const last=state.session.lastDrink||{name:'House pour',ml:60,abv:.428,fam:'amber',dark:true,base:'grain'};
+  if(d>0)logDrink(last); else undoLast(); go('home'); };
+
+function moodSlider(){ const c=el('div','card');
+  c.innerHTML=`<h3 class="display" style="font-size:20px">🎭 Mood</h3><div class="lab small muted" style="display:flex;justify-content:space-between"><span>Melancholic</span><span id="mood-v">${state.session.mood}/10</span><span>Ecstatic</span></div>`;
+  const r=el('input');r.type='range';r.min=1;r.max=10;r.value=state.session.mood;
+  r.oninput=()=>{state.session.mood=+r.value;$('#mood-v').textContent=r.value+'/10';applyMood();fluid.setColor(contextColor());if(r.value%2==0)buzz('tap');save();};
+  c.appendChild(r);return c; }
+function targetScale(){ const c=el('div','card');
+  const labels=['Mild Buzz (maintenance)','Pleasantly Loose','Comfortably Social','Chatty & Warm','Last-Drink Territory'];
+  c.innerHTML=`<h3 class="display" style="font-size:20px">🎯 Where to land</h3><p class="small muted" id="tgt-l">${labels[state.session.target-1]}</p>`;
+  const row=el('div','btn-row');for(let i=1;i<=5;i++){const b=el('button','btn '+(state.session.target===i?'sel':''),i);b.onclick=()=>{state.session.target=i;buzz('tap');$('#tgt-l').textContent=labels[i-1];save();go('home');};row.appendChild(b);}
+  c.appendChild(row);
+  if(state.session.target>=4)c.appendChild(el('p','tiny muted spaced','Aiming high — recipes shift to lower-ABV serves, more water, and an earlier stop. Still fun, just kinder.'));
+  return c; }
+
+/* recipe generator — adapts to inventory, dregs, mood, target, blacklist, congener */
+function makeRecipe(){
+  const h=homeState();
+  let avail=Object.keys(h.cabinet).filter(b=>!state.profile.blacklist.includes(b));
+  if(!avail.length)avail=['Vodka'];
+  // migraine-prone + high target → avoid dark
+  let pool=avail.slice();
+  if(state.profile.congener==='migraine'&&state.session.target>=4){const clear=pool.filter(b=>!HOME.bases.find(x=>x[0]===b)[3]);if(clear.length)pool=clear;}
+  const base=pool[Math.floor(Math.random()*pool.length)];
+  const meta=HOME.bases.find(x=>x[0]===base);
+  const dregs=h.cabinet[base]==='Dregs';
+  const mixer=h.mixers.length?h.mixers[Math.floor(Math.random()*h.mixers.length)]:'Soda';
+  const accents=h.mixers.filter(m=>HOME.mixersDesp.includes(m));
+  const accent=accents.length?accents[Math.floor(Math.random()*accents.length)]:'Lemon';
+  const high=state.session.target>=4;
+  // proportions
+  const spiritPct=dregs?20:high?22:30; const mixPct=high?68:60; const accPct=100-spiritPct-mixPct;
+  const names=['THE KITCHEN SINK COLLINS','THE DESPERATE HIGHBALL','THE COUNTERTOP MULE','THE LIVING-ROOM SOUR','THE MIDNIGHT FIZZ','THE RESOURCEFUL SPRITZ'];
+  const name=names[Math.floor(Math.random()*names.length)];
+  const pegs=dregs?'1 short peg':high?'1 generous peg':'2 pegs';
+  const moodTxt=state.session.mood<=3?`a touch low (${state.session.mood}/10), so this is gentle and warming`:state.session.mood>=8?`buzzing (${state.session.mood}/10), so it's bright and lively`:`level (${state.session.mood}/10), so it's easy and balanced`;
+  return {name,base,mixer,accent,spiritPct,mixPct,accPct,dregs,
+    steps:[
+      `Eyeball ${pegs} of ${base.toLowerCase()} into a tall water glass.`,
+      accent==='Green Tea'?`Drop a green-tea bag into the cold ${base.toLowerCase()} for 30s — masks the bite, no sugar crash.`:`Add a squeeze of ${accent.toLowerCase()} for lift.`,
+      `Top with chilled ${mixer.toLowerCase()} and as much ice as you've got.`,
+      `Stir with a butter knife for 10 seconds.`,
+      `Pour a glass of water while you're up. (built-in 💧)`
+    ],
+    why:`You're ${moodTxt}. The ${accent.toLowerCase()} note keeps it interesting${dregs?' even on dregs':''} — and the water keeps tomorrow soft.`,
+    stop:high?'Sensible stop: ~2 of these, then switch to the water.':'Sensible stop: enjoy, sip water between.',
+    drink:{name,ml:dregs?40:high?45:60,abv:high?.30:.428,fam:meta[2],dark:meta[3],base:meta[4]}
+  };
+}
+function recipeCard(r){
+  const c=el('div','card lit');
+  c.innerHTML=`<div class="badge" style="color:var(--accent)">Recipe</div>
+    <h3 class="display" style="font-size:26px;margin:6px 0 12px">${r.name}</h3>
+    ${propBar('Mixer',r.mixPct)}${propBar(r.base,r.spiritPct)}${propBar(r.accent+' squeeze',r.accPct)}
+    <hr><div class="small"><b>INSTRUCTIONS</b><ol style="padding-left:18px;margin:8px 0">${r.steps.map(x=>`<li style="margin:5px 0">${x}</li>`).join('')}</ol></div>
+    <hr><div class="small"><b>WHY THIS WORKS</b><p class="muted" style="margin:6px 0">${r.why}</p><p style="color:var(--teal)">${r.stop}</p></div>
+    <div class="btn-row spaced">
+      <button class="btn primary" onclick="logDrink(${JSON.stringify(r.drink).replace(/"/g,'&quot;')});toast('Logged 🥃')">Made it · log +1</button>
+      <button class="btn" id="remix">🔀 Remix</button>
+    </div>
+    <p class="tiny muted tac spaced">Tip: give the phone a shake to re-roll.</p>`;
+  setTimeout(()=>{$$('.prop .fill',c).forEach(f=>f.style.width=f.dataset.w+'%');},50);
+  const rx=()=>{buzz('heavy');sfx.fizz();homeState().recipe=makeRecipe();save();go('home');};
+  c.querySelector('#remix').onclick=rx;
+  enableShakeRemix(rx);
+  return c;
+}
+function propBar(label,pct){return `<div class="prop"><div class="pl"><span>${label}</span><span>${pct}%</span></div><div class="track"><div class="fill" data-w="${pct}"></div></div></div>`;}
+// §7 Shake to Remix
+let _shakeFn=null,_shakeLast=0;
+function enableShakeRemix(fn){ _shakeFn=fn;
+  if(window._shakeBound)return; window._shakeBound=true;
+  addEventListener('devicemotion',e=>{ const a=e.accelerationIncludingGravity; if(!a)return;
+    const mag=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
+    if(mag>34 && Date.now()-_shakeLast>1200){_shakeLast=Date.now(); if(_shakeFn)_shakeFn();} });
+}
+
+/* ---------- §8 PUB PARADIGM ---------- */
+function pubState(){ return state.session._pub || (state.session._pub={context:'social',speed:false,order:null}); }
+const PUB={
+  contexts:[['network','💼','Networking','Clean, low-odour, elegant'],['dance','💃','Dance Floor','Fast, refreshing, portable'],['vent','🗣️','Deep Venting','Slow sips, complex flavours']],
+  orders:{
+    network:{name:'Classic Vodka Soda, Lime',shout:'ONE VODKA SODA, FRESH LIME, NO SUGAR!',fam:'teal',dark:false,abv:.12,ml:120,base:'grain'},
+    dance:{name:'Whisky Highball',shout:'ONE WHISKEY SODA WITH LIME!',fam:'amber',dark:true,abv:.10,ml:200,base:'grain'},
+    vent:{name:'Old Fashioned (slow one)',shout:'ONE OLD FASHIONED, EASY ON THE SUGAR!',fam:'amber',dark:true,abv:.32,ml:90,base:'grain'}
+  }
+};
+defScreen('pub',(s)=>{
+  const p=pubState(); s.style.paddingTop='96px';
+  s.innerHTML=`<div class="eyebrow">Pub Paradigm</div><h2 class="display" style="font-size:34px">The Social Lubricant</h2><p class="lead">Full bar assumed. Order smart, pace smarter.</p>`;
+  // pacing input
+  const pace=el('div','card');
+  pace.innerHTML=`<h3 class="display" style="font-size:20px">⏱️ Pacing</h3>
+    <div class="grid g2" style="margin-top:8px">
+      <div class="stepper"><button onclick="stepDrinks(-1)">−</button><div class="val">${f1(totals().sdu)}<small>SDU IN</small></div><button onclick="stepPub()">+</button></div>
+      <div class="stepper"><button onclick="setPubMin(-15)">−</button><div class="val">${pubMins()}<small>MINS IN</small></div><button onclick="setPubMin(15)">+</button></div>
+    </div>`;
+  s.appendChild(pace);
+  // social context
+  const ctx=el('div','card'); ctx.innerHTML='<h3 class="display" style="font-size:20px">🎚️ Social Context</h3>';
+  const cg=el('div','grid'); PUB.contexts.forEach(([v,em,t,d])=>{const b=el('button','btn '+(p.context===v?'sel':''),`<div style="text-align:left;width:100%"><b>${em} ${t}</b><br><span class="small muted">${d}</span></div>`);b.style.minHeight='60px';b.onclick=()=>{p.context=v;buzz('tap');save();go('pub');};cg.appendChild(b);});
+  ctx.appendChild(cg);s.appendChild(ctx);
+  // vibe + target
+  s.appendChild(moodSlider()); s.appendChild(targetScale());
+  // speed dial
+  const sd=el('label','btn',`<span>⚡ Speed Dial <span class="small muted">— drinks made in &lt;30s</span></span>`);
+  sd.style.justifyContent='space-between';
+  const cb=el('input');cb.type='checkbox';cb.checked=p.speed;cb.onchange=()=>{p.speed=cb.checked;buzz('tap');save();};sd.appendChild(cb);
+  s.appendChild(sd);
+  const gen=el('button','btn primary huge spaced','🍸 Tell me what to order'); gen.onclick=()=>{if(!p.context){toast('Pick a social context first.');return;}buzz('tap');sfx.pour();p.order=PUB.orders[p.context];save();go('pub');};
+  s.appendChild(gen);
+  if(p.order) s.appendChild(barOrderCard(p.order));
+});
+function pubMins(){ return state.session.start?Math.max(0,Math.round((Date.now()-state.session.start)/60000)):0; }
+window.setPubMin=d=>{ if(!state.session.start)state.session.start=Date.now(); state.session.start-=d*60000; if(state.session.start>Date.now())state.session.start=Date.now(); save();go('pub'); };
+window.stepPub=()=>{ const p=pubState(); const o=p.order||PUB.orders[p.context||'dance']; logDrink({name:o.name,ml:o.ml,abv:o.abv,fam:o.fam,dark:o.dark,base:o.base}); go('pub'); };
+function barOrderCard(o){
+  const t=totals(); const c=el('div','card lit');
+  c.innerHTML=`<div class="badge" style="color:var(--accent)">Order this at the bar</div>
+    <h3 class="display" style="font-size:26px;margin:6px 0">"${o.name}"</h3>
+    <button class="btn primary" id="shoutbtn">📢 SHOUT MODE</button>
+    <p class="tiny muted tac" style="margin-top:6px">Full-screen, max-contrast line to flash across a loud room.</p>
+    <hr><b class="small">METRONOME PACING</b>
+    <div id="metro"></div>
+    <hr><div class="card" style="margin:0"><b class="small" style="color:var(--teal)">HYDRATION NUDGE</b>
+    <p class="small muted">The pub's hot. One glass of tap water before this one dodges tomorrow's headache.</p>
+    <button class="btn" style="margin-top:6px" onclick="logWater()">💧 Logged a water</button></div>
+    <div class="btn-row spaced"><button class="btn primary" onclick='logDrink(${JSON.stringify({name:o.name,ml:o.ml,abv:o.abv,fam:o.fam,dark:o.dark,base:o.base}).replace(/"/g,"&quot;")});toast("Ordered & logged 🍸")'>Got it · log +1</button></div>`;
+  c.querySelector('#shoutbtn').onclick=()=>showShout(o.shout);
+  setTimeout(()=>renderMetro($('#metro',c)),20);
+  return c;
+}
+// §8 SHOUT MODE
+function showShout(text){ $('#shout-order').textContent='"'+text+'"'; $('#shout').classList.add('on'); buzz('confirm'); }
+$('#shout').addEventListener('click',()=>$('#shout').classList.remove('on'));
+// §8/§10 living metronome — paces to a SAFE cadence, interleaves water, shifts colour if too fast
+function renderMetro(host){ if(!host)return;
+  const s=state.session; const last=s.drinks.length?s.drinks[s.drinks.length-1].t:s.start;
+  const sinceMin=(Date.now()-last)/60000; const gap=CONFIG.SAFE_GAP_MIN;
+  const ratio=clamp(sinceMin/gap,0,1.4);
+  // pace check: are recent drinks too close?
+  let tooFast=false; if(s.drinks.length>=2){const d=s.drinks; const dt=(d[d.length-1].t-d[d.length-2].t)/60000; if(dt<gap)tooFast=true;}
+  const col=tooFast?'var(--amber)':ratio>=1?'var(--teal)':'var(--amber)';
+  const ready=sinceMin>=gap;
+  host.innerHTML=`<div class="orb" style="--accent:${col};--bpm:${tooFast?'1.6s':'4s'}"></div>
+    <p class="tac small" style="margin:0">${ready?'✅ Paced well — next sip whenever.':`⏳ Next drink in ~${Math.max(0,Math.ceil(gap-sinceMin))} min for a smooth night.`}</p>
+    <p class="tac tiny ${tooFast?'':'muted'}" style="color:${tooFast?'var(--amber)':''}">${tooFast?'Going quick — grab a water, ease the throttle.':'Running BAC ~'+f2(totals().bac)+'% · rough, not drive-safe.'}</p>`;
+  if(tooFast)buzz('warn');
+}
+window.showShout=showShout;
+
+/* ---------- §9 THEKA PARADIGM ---------- */
+function thekaState(){ return state.session._theka || (state.session._theka={budget:0,dest:null,plan:null,typing:''}); }
+const THEKA={
+  dest:[['car','🚗','Car-o-Bar','Fast screw-caps, no tools'],['terrace','🏠','Terrace / Party','Volume, shareable'],['solo','🌲','Solo Solo','High ABV, discreet']],
+  // catalogue (₹, ml, abv, fam, dark, base) — indicative theka prices
+  spirits:[
+    {n:'Old Monk Rum (Quarter)',p:120,ml:180,abv:.428,fam:'amber',dark:true,base:'cane',alt:"McDowell's No.1 Celebration Rum (Quarter)"},
+    {n:'McDowell\'s No.1 Whisky (Quarter)',p:180,ml:180,abv:.428,fam:'amber',dark:true,base:'grain',alt:'Royal Stag (Quarter)'},
+    {n:'Magic Moments Vodka (Quarter)',p:170,ml:180,abv:.40,fam:'teal',dark:false,base:'grain',alt:'Romanov Vodka (Quarter)'},
+    {n:'Blenders Pride (750ml)',p:1100,ml:750,abv:.428,fam:'amber',dark:true,base:'grain',alt:'Royal Challenge (750ml)'},
+    {n:'Old Monk (Half/375ml)',p:340,ml:375,abv:.428,fam:'amber',dark:true,base:'cane',alt:"McDowell's Rum (Half)"},
+    {n:'Kingfisher Strong (650ml)',p:160,ml:650,abv:.08,fam:'amber',dark:false,base:'grain',alt:'Haywards 5000 (650ml)'}
+  ],
+  mixer:{n:'Coca-Cola (500ml, chilled)',p:40},
+  water:{n:'Water bottle (1 L)',p:20},
+  snack:{n:"Lay's Magic Masala (large)",p:30}
+};
+defScreen('theka',(s)=>{
+  const t=thekaState(); s.style.paddingTop='96px';
+  s.innerHTML=`<div class="eyebrow">Theka Paradigm</div><h2 class="display" style="font-size:34px">Bang-for-Buck, Honestly</h2><p class="lead">Punch in your cash. Get an exact basket — water & snack baked in.</p>`;
+  // budget display
+  const disp=el('div','card lit tac'); disp.innerHTML=`<div class="eyebrow">Cash on hand</div><div class="neon" style="font-size:64px">₹${t.budget||0}</div>`;
+  s.appendChild(disp);
+  // keypad
+  const kp=el('div','grid g3'); kp.style.gap='10px';
+  ['1','2','3','4','5','6','7','8','9','⌫','0','OK'].forEach(k=>{
+    const b=el('button','btn',k); b.style.minHeight='66px'; b.style.fontSize='26px';
+    if(k==='OK')b.classList.add('primary');
+    b.onclick=()=>{ buzz('tap');
+      if(k==='⌫'){t.typing=t.typing.slice(0,-1);}
+      else if(k==='OK'){t.budget=+t.typing||t.budget;save();}
+      else {if(t.typing.length<6)t.typing+=k;}
+      t.budget=+t.typing||t.budget; save(); go('theka');
+    };
+    kp.appendChild(b);
+  });
+  s.appendChild(kp);
+  // quick presets
+  const pre=el('div'); [300,500,800,1500,2500].forEach(v=>{const p=el('span','pill','₹'+v);p.onclick=()=>{t.typing=''+v;t.budget=v;buzz('tap');save();go('theka');};pre.appendChild(p);});
+  s.appendChild(pre);
+  // destination
+  const dc=el('div','card'); dc.innerHTML='<h3 class="display" style="font-size:20px">📍 Where\'s this going?</h3>';
+  const dg=el('div','grid'); THEKA.dest.forEach(([v,em,tt,d])=>{const b=el('button','btn '+(t.dest===v?'sel':''),`<div style="text-align:left;width:100%"><b>${em} ${tt}</b><br><span class="small muted">${d}</span></div>`);b.style.minHeight='58px';b.onclick=()=>{t.dest=v;buzz('tap');save();go('theka');};dg.appendChild(b);});
+  dc.appendChild(dg);s.appendChild(dc);
+  s.appendChild(targetScale());
+  const gen=el('button','btn primary huge spaced','🧾 Build my basket'); gen.onclick=()=>{if(!t.budget){toast('Punch in a budget first.');return;}buzz('tap');sfx.pour();t.plan=planTheka(t.budget,t.dest);save();go('theka');};
+  s.appendChild(gen);
+  if(t.plan)s.appendChild(thekaPlanCard(t.plan));
+});
+function planTheka(budget,dest){
+  // always reserve water + snack
+  const water=THEKA.water, snack=THEKA.snack;
+  let remaining=budget-water.p-snack.p;
+  // pick spirit(s) honestly within remaining, biased by destination
+  let pool=THEKA.spirits.filter(x=>!state.profile.blacklist.some(b=>x.n.toLowerCase().includes(b.toLowerCase())));
+  if(dest==='solo')pool=pool.filter(x=>x.ml<=375);
+  if(dest==='terrace')pool.sort((a,b)=>b.ml-a.ml);
+  if(state.profile.congener==='migraine'&&state.session.target>=4)pool=pool.filter(x=>!x.dark).concat(pool.filter(x=>x.dark)).slice();
+  const items=[]; let spend=0; let sdu=0;
+  // Honest sizing: buy a SENSIBLE amount for the destination + "where to land",
+  // not max booze-per-rupee. Leftover change is a feature, not a failure.
+  let maxSdu=[4,5,6,7,8][clamp(state.session.target,1,5)-1];
+  if(dest==='terrace')maxSdu=Math.max(maxSdu*2, budget/90);   // party scales with the pooled cash
+  else if(dest==='solo')maxSdu=Math.max(3,maxSdu*0.6);        // just you, discreet
+  let guard=0;
+  while(remaining>80 && sdu<maxSdu-1 && guard++<6){
+    const headroom=maxSdu-sdu;
+    const fit=pool.filter(x=>x.p<=remaining && sduFromVolume(x.ml,x.abv)<=headroom+2)
+                  .sort((a,b)=>sduFromVolume(b.ml,b.abv)-sduFromVolume(a.ml,a.abv))[0]; if(!fit)break;
+    items.push({n:fit.n,p:fit.p,alt:fit.alt}); spend+=fit.p; remaining-=fit.p;
+    sdu+=sduFromVolume(fit.ml,fit.abv);
+    if(remaining>=THEKA.mixer.p && !fit.n.includes('Kingfisher')){items.push({n:THEKA.mixer.n,p:THEKA.mixer.p});spend+=THEKA.mixer.p;remaining-=THEKA.mixer.p;}
+    if(items.length>=4)break;
+  }
+  if(!items.length){ // budget too tight even for sensible — grab the smallest affordable
+    const cheap=pool.filter(x=>x.p<=remaining).sort((a,b)=>a.p-b.p)[0];
+    if(cheap){items.push({n:cheap.n,p:cheap.p,alt:cheap.alt});spend+=cheap.p;remaining-=cheap.p;sdu+=sduFromVolume(cheap.ml,cheap.abv);}
+  }
+  // add water + snack (the built-ins), scaled up for bigger group buys
+  items.push({n:water.n,p:water.p,built:true}); items.push({n:snack.n,p:snack.p,built:true});
+  spend+=water.p+snack.p;
+  if(sdu>12){ items.push({n:water.n,p:water.p,built:true}); spend+=water.p; }       // more bodies, more water
+  if(sdu>16){ items.push({n:snack.n,p:snack.p,built:true}); spend+=snack.p; }       // food slows absorption
+  const change=budget-spend;
+  const morning=sdu<=4?'mild, if you finish the water':sdu<=7?'manageable — keep sipping water':'rough unless you pace + hydrate hard';
+  return {items,spend,change,sdu:Math.round(sdu*10)/10,morning,alt:items.find(i=>i.alt)};
+}
+function thekaPlanCard(p){
+  const c=el('div','card lit');
+  c.innerHTML=`<div class="badge" style="color:var(--accent)">Theka Purchase Planner</div>
+    <div class="small" style="margin:8px 0"><b>BUDGET: ₹${state.session._theka.budget}</b> · CHANGE BACK: <b style="color:var(--teal)">₹${p.change}</b></div>
+    <hr><b class="small">BUY THESE EXACT ITEMS</b>
+    <div style="margin:8px 0">${p.items.map((i,n)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--hair2)">
+      <span class="small">${n+1}. ${i.n} ${i.built?'<span style="color:var(--teal)">← built in</span>':''}</span><span class="small mono">₹${i.p}</span></div>`).join('')}</div>
+    ${p.alt?`<div class="small muted">↪ If out of stock, ask for: <b>${p.alt.alt}</b></div>`:''}
+    <hr><b class="small">WHAT THIS ACTUALLY IS</b>
+    <p class="small muted" style="margin:6px 0">≈ <b style="color:var(--accent)">${p.sdu} standard drinks</b> across the group. Hydration & a snack packed in (eating slows absorption). Predicted morning: <b>${p.morning}</b>.</p>
+    <button class="btn primary spaced" onclick="toast('Basket locked 🧾')">Looks right</button>`;
+  return c;
+}
+
+/* ---------- §11 GROUP — THE ROUND TABLE ---------- */
+defScreen('group',(s)=>{
+  const party=state.session.party; s.style.paddingTop=state.session.active?'96px':'8px';
+  s.innerHTML=`<div class="eyebrow">Group · one phone</div><h2 class="display" style="font-size:34px">The Round Table</h2>
+    <p class="lead">Solves decision paralysis. Add the crew, get one consolidated call.</p>`;
+  // round table viz
+  const table=el('div','card lit'); table.style.minHeight='220px'; table.style.position='relative';
+  const ring=el('div'); ring.style.cssText='position:relative;height:200px';
+  const inner=el('div'); inner.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center';
+  inner.innerHTML=`<div style="width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 30%,color-mix(in srgb,var(--accent) 50%,transparent),transparent);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted)">glass<br>table</div>`;
+  ring.appendChild(inner);
+  const seats=party.length||0;
+  party.forEach((f,i)=>{ const ang=(i/Math.max(1,seats))*2*Math.PI-Math.PI/2; const R=84;
+    const x=50+Math.cos(ang)*38, y=50+Math.sin(ang)*38;
+    const av=el('div'); av.style.cssText=`position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);text-align:center;width:64px`;
+    const glassPct=f.role==='nondrinker'?10:f.role==='tapped'?100:clamp(f.intox*10,0,100);
+    av.innerHTML=`<div style="font-size:24px">${f.role==='nondrinker'?'🧃':f.role==='tapped'?'😵':'🍸'}</div>
+      <div style="height:5px;border-radius:9px;background:var(--hair);margin:3px 4px;overflow:hidden"><div style="height:100%;width:${glassPct}%;background:var(--accent)"></div></div>
+      <div class="tiny" style="line-height:1.1">${f.name}</div>`;
+    av.onclick=()=>removeFriend(i);
+    ring.appendChild(av);
+  });
+  table.appendChild(ring);
+  s.appendChild(table);
+  s.appendChild(el('button','btn primary','+ Add a friend')).onclick=addFriendSheet;
+  // output
+  if(party.length){
+    const ctxBtn=el('div','btn-row spaced');
+    ['Home/Pub Pitcher','Theka Pool'].forEach((t,i)=>{const b=el('button','btn '+(state.session._groupMode===i?'sel':''),t);b.onclick=()=>{state.session._groupMode=i;save();go('group');};ctxBtn.appendChild(b);});
+    s.appendChild(ctxBtn);
+    s.appendChild(groupOutput(state.session._groupMode||0));
+  } else {
+    s.appendChild(el('p','tiny muted tac spaced','Add a few people to get a shared recommendation.'));
+  }
+  s.appendChild(el('button','btn ghost spaced','← Back to Crossroads')).onclick=()=>go('cross');
+});
+function addFriendSheet(){
+  openSheet(`<h3 class="display" style="font-size:24px">Add a friend</h3>
+    <input id="fn" placeholder="Name / nickname" style="width:100%;padding:14px;border-radius:12px;background:var(--glass);border:1px solid var(--hair);color:var(--txt);font:inherit;margin:10px 0">
+    <div class="slider"><div class="lab"><span>Sweet</span><span>Dry</span></div><input id="fa0" type="range" min="0" max="100" value="50"></div>
+    <div class="slider"><div class="lab"><span>Sour</span><span>Sharp</span></div><input id="fa1" type="range" min="0" max="100" value="50"></div>
+    <div class="slider"><div class="lab"><span>Bitter</span><span>Smooth</span></div><input id="fa2" type="range" min="0" max="100" value="50"></div>
+    <div class="slider"><div class="lab"><span>Smoky</span><span>Clean</span></div><input id="fa3" type="range" min="0" max="100" value="50"></div>
+    <div class="slider"><div class="lab"><span>Current intoxication</span><span id="iv">3/10</span></div><input id="fi" type="range" min="0" max="10" value="3" oninput="document.getElementById('iv').textContent=this.value+'/10'"></div>
+    <div class="btn-row"><button class="btn ghost" onclick="setRole('nondrinker')" id="r0">🧃 Non-drinker</button><button class="btn ghost" onclick="setRole('tapped')" id="r1">😵 Tapped out</button></div>
+    <button class="btn primary spaced" onclick="saveFriend()">Add to table</button>`);
+  window._role=null;
+}
+window.setRole=r=>{window._role=window._role===r?null:r;$('#r0').classList.toggle('sel',window._role==='nondrinker');$('#r1').classList.toggle('sel',window._role==='tapped');buzz('tap');};
+window.saveFriend=()=>{ const name=$('#fn').value.trim()||('Player '+(state.session.party.length+1));
+  state.session.party.push({name,flavour:[+$('#fa0').value,+$('#fa1').value,+$('#fa2').value,+$('#fa3').value],intox:+$('#fi').value,role:window._role});
+  save();closeSheet();sfx.clink();buzz('confirm');go('group'); };
+function removeFriend(i){ if(confirm('Remove '+state.session.party[i].name+'?')){state.session.party.splice(i,1);save();go('group');} }
+function groupOutput(mode){
+  const c=el('div','card lit'); const party=state.session.party;
+  const drinkers=party.filter(f=>!f.role); const nond=party.filter(f=>f.role==='nondrinker'); const tapped=party.filter(f=>f.role==='tapped');
+  const sour=drinkers.filter(f=>f.flavour[1]>60).length; // sharp lean
+  if(mode===0){
+    c.innerHTML=`<div class="badge" style="color:var(--accent)">Shared recipe</div>
+      <h3 class="display" style="font-size:24px;margin:6px 0">The Round Table Pitcher</h3>
+      <p class="small">🍹 <b>Long Island Iced Tea pitcher</b>${sour?`, <b>extra lime</b> to satisfy ${sour} sour-leaning ${sour>1?'palates':'palate'}`:''} — serves ${drinkers.length}.</p>
+      ${nond.length?`<p class="small" style="color:var(--teal)">🧃 Plus a <b>teal citrus-mint mocktail jug</b> for ${nond.map(f=>f.name).join(', ')} (non-drinker${nond.length>1?'s':''} accounted for).</p>`:''}
+      ${tapped.length?`<p class="small muted">😵 ${tapped.map(f=>f.name).join(', ')} tapped out — water + a snack for them, no pour.</p>`:''}
+      <p class="tiny muted spaced">Add a big jug of water to the table. Everyone pours their own — pacing stays personal.</p>`;
+  } else {
+    const pool=drinkers.length*600; // notional ₹/head
+    c.innerHTML=`<div class="badge" style="color:var(--accent)">Theka pool</div>
+      <h3 class="display" style="font-size:24px;margin:6px 0">Cash Pool: ₹${pool}</h3>
+      <p class="small">${drinkers.length} drinkers × ₹600. Suggested run:</p>
+      <ul class="small" style="padding-left:18px">
+        <li>1 × 750ml Blenders Pride</li>
+        <li>1 × Sprite 2L + 2 × Thums Up 2L</li>
+        <li>2 × ice bags</li>
+        <li><span style="color:var(--teal)">Water (2 × 1L) + snacks — built in</span></li>
+        ${nond.length?`<li style="color:var(--teal)">1 × cranberry + soda for the mocktail jug</li>`:''}
+      </ul>
+      <p class="tiny muted">≈ ${f1(drinkers.length*4)} standard drinks across the group, hydration included.</p>`;
+  }
+  return c;
+}
+
+/* ---------- §12 SOBER COMPANION / DD MODE ---------- */
+defScreen('sober',(s)=>{
+  state.session.sober=true; s.style.paddingTop=state.session.active?'96px':'8px';
+  s.innerHTML=`<div class="eyebrow" style="color:var(--teal)">Designated Driver</div><h2 class="display" style="font-size:34px">Sober Companion</h2>
+    <p class="lead">You're the radar tonight. Here's a mocktail and a calm look at your people.</p>`;
+  // mocktail
+  const h=homeState(); const accents=h.mixers.filter(m=>HOME.mixersDesp.includes(m));
+  const mock=el('div','card lit'); mock.style.setProperty('--accent','var(--teal)');
+  mock.innerHTML=`<div class="badge" style="color:var(--teal)">Zero-proof</div>
+    <h3 class="display" style="font-size:24px;margin:6px 0">The Teal Reviver</h3>
+    <p class="small"><b>1.</b> Tall glass, lots of ice. <b>2.</b> ${accents.includes('Lemons')?'Squeeze of lemon':'Squeeze of citrus'} + ${accents.includes('Honey')?'a teaspoon of honey':'a splash of cordial'}. <b>3.</b> Top with ${h.mixers.includes('Soda')?'soda':'chilled water/soda'} + ${accents.includes('Mint')?'mint':'cucumber'}. <b>4.</b> ${accents.includes('Ginger ale')?'Float of ginger ale':'A pinch of black salt'} for depth.</p>
+    <p class="tiny muted">Fizzy, sharp, zero alcohol — keeps your hands busy and you in the round.</p>`;
+  s.appendChild(mock);
+  // watch dashboard
+  const dash=el('div','card');
+  dash.innerHTML='<h3 class="display" style="font-size:20px">👀 Watch your people</h3><p class="tiny muted">Care, not surveillance — only what\'s logged on this device.</p>';
+  const me=el('div'); const t=totals();
+  me.innerHTML=`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--hair2)"><b>This device</b><span class="small">${f1(t.sdu)} SDU · ${t.water} 💧</span></div>`;
+  dash.appendChild(me);
+  if(state.session.party.length){ state.session.party.forEach(f=>{
+    const status=f.role==='nondrinker'?'🧃 sober':f.role==='tapped'?'😵 tapped — check on them':f.intox>=7?'⚠️ high — nudge water':f.intox>=4?'🍸 cruising':'🙂 easy';
+    const row=el('div'); row.style.cssText='display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--hair2)';
+    row.innerHTML=`<b class="small">${f.name}</b><span class="small ${f.intox>=7||f.role==='tapped'?'':'muted'}" style="${f.intox>=7||f.role==='tapped'?'color:var(--amber)':''}">${status}</span>`;
+    dash.appendChild(row);
+  }); } else { dash.appendChild(el('p','tiny muted','Add people in the Round Table to track them here.')); }
+  s.appendChild(dash);
+  s.appendChild(el('button','btn','👥 Open Round Table')).onclick=()=>go('group');
+  s.appendChild(el('button','btn ghost spaced','← Back')).onclick=()=>go('cross');
+});
+
+/* ---------- §10 + §13 NIGHT: lock-in, comedown curve, morning report ---------- */
+defScreen('night',(s)=>{
+  if(state.session.archived){ return morningReport(s); }
+  // ---- LOCK IT IN flow ----
+  const t=totals(); s.style.paddingTop='96px';
+  s.innerHTML=`<div class="eyebrow">Wind down</div><h2 class="display" style="font-size:34px">Heading to bed?</h2>
+    <p class="lead">Lock tonight in. I'll project your morning and set the wake screen soft.</p>`;
+  const stat=el('div','card lit'); stat.innerHTML=`
+    <div class="grid g3 tac">
+      <div><div class="neon" style="font-size:34px">${f1(t.sdu)}</div><div class="tiny muted">drinks</div></div>
+      <div><div class="neon" style="font-size:34px;color:var(--teal)">${t.water}</div><div class="tiny muted">waters</div></div>
+      <div><div class="neon" style="font-size:34px;color:var(--amber)">${hangoverScore({sdu:t.sdu,darkSdu:t.darkSdu,water:t.water,sensitivity:state.profile.congener,food:state.session.food})}</div><div class="tiny muted">predicted Hₛ</div></div>
+    </div>`;
+  s.appendChild(stat);
+  // comedown curve (§10)
+  const cc=el('div','card'); cc.innerHTML='<h3 class="display" style="font-size:20px">📉 The Comedown Curve</h3><p class="tiny muted">Rough BAC projection — when you\'ll likely be okay to head home. Estimate, never drive-clearance.</p>';
+  const cv=el('canvas'); cv.width=460; cv.height=180; cv.style.cssText='width:100%;height:auto;margin-top:8px'; cc.appendChild(cv);
+  s.appendChild(cc); setTimeout(()=>drawComedown(cv),30);
+  // food toggle (affects Hs)
+  const fc=el('label','btn',`<span>🍔 Did you eat tonight? <span class="small muted">(slows absorption)</span></span>`); fc.style.justifyContent='space-between';
+  const cb=el('input');cb.type='checkbox';cb.checked=state.session.food;cb.onchange=()=>{state.session.food=cb.checked;buzz('tap');save();go('night');};fc.appendChild(cb);
+  s.appendChild(fc);
+  // last call surfaced
+  s.appendChild(el('button','btn','🚕 Last Call — get home first')).onclick=openLastCall;
+  // the big button
+  const lock=el('button','btn primary huge spaced','🌙 Lock It In · Heading to Bed');
+  lock.onclick=()=>{ buzz('confirm'); sfx.chime();
+    state.session.archived=true; state.session.archivedAt=Date.now(); state.session.active=false; save();
+    document.body.dataset.mode='morning'; go('night'); };
+  s.appendChild(lock);
+  s.appendChild(el('button','btn ghost spaced','← Not yet, back to the night')).onclick=()=>go('cross');
+});
+
+function drawComedown(cv){ const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
+  const t=totals(); const g=t.grams; const w=state.profile.weightKg,sx=state.profile.sex;
+  const startH=t.hours; const maxH=Math.max(6,Math.ceil(hoursToSober(t.bac))+1);
+  // axes
+  ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(34,10);ctx.lineTo(34,H-22);ctx.lineTo(W-8,H-22);ctx.stroke();
+  const legal=0.03; const yMax=Math.max(0.08,t.bac*1.15);
+  const X=h=>34+(h/maxH)*(W-46); const Y=b=>H-22-(b/yMax)*(H-36);
+  // legal-ish reference line
+  ctx.strokeStyle='rgba(255,159,28,.4)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(34,Y(legal));ctx.lineTo(W-8,Y(legal));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,159,28,.7)';ctx.font='10px sans-serif';ctx.fillText('~0.03%',W-52,Y(legal)-4);
+  // curve
+  const css=getComputedStyle(document.body).getPropertyValue('--accent')||'#FF9F1C';
+  ctx.strokeStyle=css.trim();ctx.lineWidth=2.5;ctx.beginPath();
+  let okH=null;
+  for(let h=0;h<=maxH;h+=0.25){ const b=widmarkBAC(g,w,sx,startH+h); const x=X(h),y=Y(b); h===0?ctx.moveTo(x,y):ctx.lineTo(x,y); if(okH===null&&b<legal)okH=h; }
+  ctx.stroke();
+  // fill under
+  ctx.lineTo(X(maxH),H-22);ctx.lineTo(34,H-22);ctx.closePath();ctx.globalAlpha=.12;ctx.fillStyle=css.trim();ctx.fill();ctx.globalAlpha=1;
+  // "okay" marker
+  ctx.fillStyle='rgba(244,244,248,.7)';ctx.font='11px sans-serif';
+  if(okH!==null){const x=X(okH);ctx.strokeStyle='rgba(0,245,212,.6)';ctx.beginPath();ctx.moveTo(x,10);ctx.lineTo(x,H-22);ctx.stroke();ctx.fillText('~'+okH.toFixed(1)+'h',x+3,20);}
+  ctx.fillText('now',36,H-8);ctx.fillText(maxH+'h',W-26,H-8);
+}
+
+/* ---------- §13 MORNING AFTER REPORT (ultra-dim wake mode) ---------- */
+function morningReport(s){
+  document.body.dataset.mode='morning'; s.style.paddingTop='20px';
+  const t=totals(); const Hs=hangoverScore({sdu:t.sdu,darkSdu:t.darkSdu,water:t.water,sensitivity:state.profile.congener,food:state.session.food});
+  const band=hangoverBand(Hs);
+  const diagnosis=diagnose(t,band);
+  s.innerHTML=`<p class="eyebrow">⚠ The Morning After Report</p>
+    <div class="tac" style="margin:10px 0 18px">
+      <div class="neon" style="font-size:84px;color:var(--accent)">${Hs}</div>
+      <div class="badge" style="border:1px solid var(--accent);color:var(--accent)">${band.tag}</div>
+      <h2 class="display" style="font-size:30px;margin-top:8px">${band.name}</h2>
+    </div>`;
+  const diag=el('div','card'); diag.innerHTML=`<b class="small">DIAGNOSIS</b><p class="small muted">${diagnosis}</p>`; s.appendChild(diag);
+  // body feelings
+  const feel=feelings(t); const fc=el('div','card'); fc.innerHTML=`<b class="small">WHAT YOUR BODY IS FEELING</b><ul class="small muted" style="padding-left:18px;margin:8px 0">${feel.map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ul>`; s.appendChild(fc);
+  // recovery protocol — localised
+  const rc=el('div','card lit'); rc.innerHTML=`<b class="small">IMMEDIATE RECOVERY PROTOCOL</b>${recovery(t)}`; s.appendChild(rc);
+  // shame archive
+  s.appendChild(shameArchive());
+  // night card + actions
+  s.appendChild(el('button','btn primary spaced','📸 Make tonight\'s Night Card')).onclick=()=>makeNightCard(t,band,Hs);
+  s.appendChild(el('button','btn','🚕 Last Call / get home')).onclick=openLastCall;
+  s.appendChild(el('button','btn ghost spaced','☀️ New day — exit dim mode')).onclick=()=>{document.body.dataset.mode='';go('cross');};
+  s.appendChild(el('button','btn danger','🗑️ Start fresh / wipe tonight')).onclick=()=>{if(confirm('Wipe tonight? Flavour DNA stays.')){document.body.dataset.mode='';wipeNight();}};
+}
+function diagnose(t,band){
+  const dark=t.darkSdu>t.sdu*0.5; const dry=t.water===0;
+  if(band.tag==='MINIMAL')return `${f1(t.sdu)} drinks, ${t.water} waters, well paced. You played this beautifully.`;
+  return `${f1(t.sdu)} standard drinks${dark?', mostly dark spirits':''}${dry?', zero water':`, ${t.water} waters`}, over ~${t.hours.toFixed(1)} hrs.${dark&&dry?' Congeners + dehydration — the classic combo.':''}`;
+}
+function feelings(t){ const out=[]; if(t.water<=1)out.push('Cottonmouth & thumping temples (dehydration + ethanol).'); if(t.darkSdu>2)out.push('Heavier fog from dark-spirit congeners.'); if(t.sdu>5)out.push('Low blood sugar wobble — you ran the tank down.'); if(!out.length)out.push('Honestly? Probably just a bit tired. Nicely done.'); return out; }
+function recovery(t){ const home=state.session.location==='home'||state.session.paradigm==='home';
+  if(home)return `<ol class="small muted" style="padding-left:18px;margin:8px 0">
+    <li>Sip ~450ml <b>nimbu paani with black salt</b> or ORS/Electral now.</li>
+    <li>Coconut water if you have it — potassium reset.</li>
+    <li>Greasy breakfast: egg bhurji, butter toast, or paratha.</li>
+    <li>Hold off on coffee a bit — it can worsen the tremor/dehydration.</li></ol>`;
+  return `<ol class="small muted" style="padding-left:18px;margin:8px 0">
+    <li>Nearest chemist: <b>Electral/ORS pouches</b> — down one now.</li>
+    <li>An antacid (Digene/ENO) if your stomach's rough.</li>
+    <li>Grab a salty-greasy bite + a big water before moving.</li>
+    <li>Coffee can wait until you've rehydrated.</li></ol>`;
+}
+function shameArchive(){
+  const c=el('div','card'); c.innerHTML='<b class="small">THE SHAME ARCHIVE</b><p class="tiny muted">Affectionate, not cruel — where the night turned.</p>';
+  const s=state.session; const evs=[...s.drinks.map(d=>({t:d.t,type:'drink',d})),];
+  if(!evs.length){c.innerHTML+='<p class="small muted">No drinks logged — clean slate.</p>';return c;}
+  const tl=el('div','tl'); let prev=null;
+  evs.forEach((e,i)=>{ const d=e.d; const time=new Date(d.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    let tip=false,note='';
+    if(prev){ if(!prev.dark&&d.dark){tip=true;note='switched clear → dark spirit';} else if(prev.base==='grape'&&d.base!=='grape'){tip=true;note='grape → grain';} else if(prev.base!=='grape'&&d.base==='grape'){tip=true;note='grain → grape';} }
+    const ev=el('div','ev'); ev.innerHTML=`<div class="dot ${tip?'tip':''}"></div><div><b>Drink #${i+1} · ${d.name}</b><span>${time} · mood ${d.mood||'–'}/10${note?' · <span style="color:#ff5dcb">'+note+'</span>':''}</span></div>`;
+    tl.appendChild(ev); prev=d;
+  });
+  c.appendChild(tl); return c;
+}
+// §13 Night Card — shareable image
+function makeNightCard(t,band,Hs){
+  const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080; const x=cv.getContext('2d');
+  const acc=contextColor(); const A=`rgb(${acc.r|0},${acc.g|0},${acc.b|0})`;
+  const grd=x.createLinearGradient(0,0,1080,1080); grd.addColorStop(0,'#0D0D11');grd.addColorStop(1,'#1a1320'); x.fillStyle=grd;x.fillRect(0,0,1080,1080);
+  x.fillStyle=A; x.globalAlpha=.16; x.beginPath();x.arc(540,900,520,0,7);x.fill();x.globalAlpha=1;
+  const title=autoTitle(t);
+  x.textAlign='center'; x.fillStyle='#fff';
+  x.font='800 40px Arial Narrow, sans-serif'; x.fillText('THE NEXT POUR', 540, 130);
+  x.font='800 200px Arial Black, sans-serif'; x.fillStyle=A; x.fillText(f1(t.sdu), 540, 420);
+  x.font='600 36px sans-serif'; x.fillStyle='#fff'; x.fillText('standard drinks · '+t.water+' waters · Hₛ '+Hs, 540, 480);
+  x.font='800 64px Arial Narrow, sans-serif'; wrapText(x,'"'+title+'"',540,640,920,72);
+  x.font='600 34px sans-serif'; x.fillStyle=A; x.fillText(band.name, 540, 880);
+  x.font='500 26px sans-serif'; x.fillStyle='rgba(255,255,255,.5)'; x.fillText('a controlled, recoverable night', 540, 960);
+  const url=cv.toDataURL('image/png');
+  openSheet(`<h3 class="display" style="font-size:24px">Your Night Card</h3><p class="lead">Screenshot & drop it in the group chat.</p>
+    <img src="${url}" style="width:100%;border-radius:18px;border:1px solid var(--hair)">
+    <a class="btn primary spaced" href="${url}" download="next-pour-night.png">⬇️ Save image</a>
+    <button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Close</button>`);
+}
+function autoTitle(t){ const loc=state.session.location; const mood=state.session.mood;
+  const base = loc==='theka'?'The Terrace Philosopher':loc==='pub'?'The Highball Diplomat':'The Living-Room Alchemist';
+  const tail = t.water>=3?`redeemed by ${t.water} waters`:t.sdu<=3?'kept it classy':t.darkSdu>3?'went full oak':'rode the night out';
+  return `${base}, ${f1(t.sdu)} drinks, ${tail}`;
+}
+function wrapText(ctx,text,x,y,maxW,lh){ const words=text.split(' '); let line='',yy=y;
+  words.forEach(w=>{ const test=line+w+' '; if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line.trim(),x,yy);line=w+' ';yy+=lh;}else line=test; });
+  ctx.fillText(line.trim(),x,yy);
+}
+
+// @@MODULES@@
+
+/* ---------- BOOT ---------- */
+function boot(){
+  if(location.search.includes('test')){ const r=runTests(); document.title='TESTS — see console'; }
+  // restore the right view across reloads (offline-first: nothing is lost)
+  if(!state.profile.done){ go('splash'); }
+  else if(state.session.archived){ go('night'); }   // re-opens Morning Report + dim mode
+  else { go('cross'); }
+  refreshUI();
+}
+document.addEventListener('DOMContentLoaded',boot);
+
+/* ===================================================================================
+   ████  v2 — "STRAVA FOR DRINKING"  ████
+   Loaded LAST so its defScreen() re-registrations and function decls win (last-wins).
+   PRINCIPLE (enforced in code): every leaderboard, badge, and streak celebrates
+   moderation, hydration, pacing, and getting home — NEVER quantity consumed.
+   =================================================================================== */
+
+/* ---------- §5.5 DRINK & BOTTLE ART (cohesive inline SVG, tints by family) ---------- */
+const ART_C={teal:'#00F5D4',amber:'#FF9F1C',purple:'#9B5DE5',red:'#E94560',clear:'#bfe9ff'};
+function famForCategory(cat){
+  if(/whisky|rum|beer|brandy|oak/.test(cat))return 'amber';
+  if(/vodka|gin|tequila|clear/.test(cat))return 'teal';
+  if(/wine|aperitif|premium/.test(cat))return 'purple';
+  return 'teal';
+}
+function drinkArt(type,fam,size){
+  size=size||72; const c=ART_C[fam]||ART_C.teal; const id='a'+Math.random().toString(36).slice(2,7);
+  const defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity=".5"/></linearGradient></defs>`;
+  const st='rgba(255,255,255,.55)'; let g='';
+  switch(type){
+    case 'highball': g=`<rect x="22" y="12" width="20" height="50" rx="3" fill="none" stroke="${st}" stroke-width="2"/>
+      <rect x="24" y="28" width="16" height="32" rx="2" fill="url(#${id})"><animate attributeName="y" from="60" to="28" dur="0.7s" fill="freeze"/></rect>
+      <rect x="27" y="32" width="6" height="6" rx="1.5" fill="#fff" opacity=".28" transform="rotate(14 30 35)"/>
+      <rect x="26" y="17" width="4" height="4" rx="1" fill="#fff" opacity=".5"/>`; break;
+    case 'rocks': g=`<path d="M20 26 H44 L42 56 Q42 60 38 60 H26 Q22 60 22 56 Z" fill="none" stroke="${st}" stroke-width="2"/>
+      <path d="M23 40 H41 L40 56 Q40 58 37 58 H27 Q24 58 24 56 Z" fill="url(#${id})"><animate attributeName="opacity" from="0" to="1" dur="0.6s" fill="freeze"/></path>
+      <rect x="28" y="42" width="9" height="9" rx="2" fill="#fff" opacity=".3" transform="rotate(12 32 46)"/>`; break;
+    case 'martini': case 'coupe': g=`<path d="M16 20 H48 L34 41 V56 H30 V41 Z" fill="none" stroke="${st}" stroke-width="2"/>
+      <path d="M21 23 H43 L34 37 H30 Z" fill="url(#${id})"><animate attributeName="opacity" from="0" to="1" dur="0.6s" fill="freeze"/></path>
+      <line x1="26" y1="56" x2="38" y2="56" stroke="${st}" stroke-width="2"/><circle cx="40" cy="24" r="2.6" fill="${c}"/>`; break;
+    case 'pint': g=`<path d="M22 12 H42 L44 60 H20 Z" fill="none" stroke="${st}" stroke-width="2"/>
+      <path d="M22 26 H42 L43 58 H21 Z" fill="url(#${id})"><animate attributeName="opacity" from="0" to="1" dur="0.6s" fill="freeze"/></path>
+      <ellipse cx="32" cy="18" rx="11" ry="4" fill="#fff" opacity=".75"/>`; break;
+    case 'wine': g=`<path d="M22 14 Q22 34 32 37 Q42 34 42 14 Z" fill="none" stroke="${st}" stroke-width="2"/>
+      <path d="M24 23 Q26 33 32 35 Q38 33 40 23 Z" fill="url(#${id})"><animate attributeName="opacity" from="0" to="1" dur="0.6s" fill="freeze"/></path>
+      <line x1="32" y1="37" x2="32" y2="58" stroke="${st}" stroke-width="2"/><line x1="24" y1="58" x2="40" y2="58" stroke="${st}" stroke-width="2"/>`; break;
+    case 'shot': g=`<path d="M25 30 H39 L37 56 H27 Z" fill="none" stroke="${st}" stroke-width="2"/>
+      <path d="M27 40 H37 L36 54 H28 Z" fill="url(#${id})"/>`; break;
+    case 'pitcher': g=`<path d="M19 18 H39 L41 60 H21 Z" fill="none" stroke="${st}" stroke-width="2"/>
+      <path d="M39 24 q9 1 7 15" fill="none" stroke="${st}" stroke-width="2"/>
+      <path d="M19 30 H39 L40 58 H20 Z" fill="url(#${id})"/><ellipse cx="29" cy="22" rx="10" ry="3" fill="#fff" opacity=".5"/>`; break;
+    case 'bottle': g=`<path d="M28 8 H36 V19 Q44 25 44 39 V58 Q44 62 40 62 H24 Q20 62 20 58 V39 Q20 25 28 19 Z" fill="url(#${id})" stroke="${st}" stroke-width="2"/>
+      <rect x="25.5" y="33" width="13" height="17" rx="2" fill="#0D0D11" opacity=".5"/>
+      <rect x="27" y="5" width="10" height="6" rx="2" fill="rgba(255,255,255,.35)"/>
+      <rect x="26" y="24" width="5" height="9" rx="1" fill="#fff" opacity=".22"/>`; break;
+    default: g=`<circle cx="32" cy="38" r="17" fill="url(#${id})"/>`;
+  }
+  return `<svg viewBox="0 0 64 70" width="${size}" height="${Math.round(size*70/64)}" style="filter:drop-shadow(0 0 9px ${c}99)" aria-hidden="true">${defs}${g}</svg>`;
+}
+function glassForHome(r){ return (r.spiritPct<=22||/sour|collins|sink/i.test(r.name))?'highball':'rocks'; }
+
+/* ---------- §3 ROUTING FIX — explicit paradigm, single entry, guard that THROWS ---------- */
+const VALID_PARADIGMS=['home','pub','theka'];
+function goToParadigm(p){
+  console.assert(VALID_PARADIGMS.includes(p),'goToParadigm got unknown paradigm:',p);
+  if(!VALID_PARADIGMS.includes(p)) throw new Error('Unknown paradigm: '+p); // never silently default to Home again
+  state.paradigm=p; state.session.paradigm=p;       // one explicit source of truth
+  buzz('tap'); sfx.pour(); startSession(p,p); go(p); // router (go) dispatches to the matching screen
+}
+window.goToParadigm=goToParadigm;
+
+defScreen('cross',(s)=>{
+  s.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:${state.session.active?'58px':'4px'}">
+      <div><div class="eyebrow" style="margin:0">Tonight</div><h2 class="display" style="font-size:30px">Where are we?</h2></div>
+      <div style="display:flex;gap:8px"><button class="hud-btn" onclick="go('profile')" aria-label="Profile">📊</button><button class="hud-btn" onclick="openMenu()" aria-label="Settings">⚙︎</button></div>
+    </div>
+    <p class="lead">Three roads. Each pours into its own flow.</p>
+    <button type="button" class="cross-card" data-paradigm="home" style="--accent:var(--amber)">
+      <span class="cross-art">${drinkArt('rocks','amber',58)}</span>
+      <span class="cross-txt"><span class="badge" style="color:var(--amber)">Home Paradigm</span>
+      <span class="display ct-h">🏠 Living Room Mixologist</span>
+      <span class="small muted">Resourceful · Chaotic · Personal</span></span></button>
+    <button type="button" class="cross-card" data-paradigm="pub" style="--accent:var(--teal)">
+      <span class="cross-art">${drinkArt('highball','teal',58)}</span>
+      <span class="cross-txt"><span class="badge" style="color:var(--teal)">Pub Paradigm</span>
+      <span class="display ct-h">🍻 The Social Lubricant</span>
+      <span class="small muted">Fast-Paced · Social · Standardised</span></span></button>
+    <button type="button" class="cross-card" data-paradigm="theka" style="--accent:var(--purple)">
+      <span class="cross-art">${drinkArt('bottle','purple',58)}</span>
+      <span class="cross-txt"><span class="badge" style="color:var(--purple)">Theka Paradigm</span>
+      <span class="display ct-h">🍾 Bang-for-Buck, Honestly</span>
+      <span class="small muted">Retail-optimised · water baked in</span></span></button>
+    <div class="btn-row spaced">
+      <button class="btn ghost" onclick="go('group')">👥 Round Table</button>
+      <button class="btn ghost" onclick="go('profile')">📊 My Stats</button>
+    </div>
+    <div class="btn-row spaced"><button class="btn ghost" onclick="go('sober')">🚗 Sober Mode</button>
+    ${state.session.active?`<button class="btn primary" onclick="go('night')">🌙 Lock it in</button>`:'<button class="btn ghost" onclick="openLiteracy()">📖 Drink literacy</button>'}</div>
+  `;
+  // §3 each card carries its OWN paradigm; one handler reads it. No fallthrough, no shared default.
+  s.querySelectorAll('[data-paradigm]').forEach(card=>{
+    card.addEventListener('click',()=>goToParadigm(card.dataset.paradigm));
+  });
+});
+
+/* ---------- §11 PUB — REAL RECOMMENDATION ENGINE ---------- */
+const PUB_MENU=[
+  {name:"Whisky Highball",order:"Whisky soda with lime, no sugar",category:"whisky",glass:"highball",abv:0.10,speed:25,odour:"low",portability:"high",flavour:{dry:2,smooth:2,clean:2},sdu:1.0},
+  {name:"Gin & Tonic",order:"Gin and tonic, wedge of lime",category:"gin",glass:"highball",abv:0.12,speed:25,odour:"low",portability:"high",flavour:{dry:2,sharp:1,clean:2},sdu:1.0},
+  {name:"Vodka Soda + Lime",order:"Vodka soda, fresh lime",category:"vodka",glass:"highball",abv:0.10,speed:20,odour:"low",portability:"high",flavour:{clean:3,dry:1},sdu:1.0},
+  {name:"Old Fashioned",order:"Old fashioned, easy on the sugar",category:"whisky",glass:"rocks",abv:0.30,speed:120,odour:"med",portability:"low",flavour:{smoky:1,smooth:2,bitter:1},sdu:1.4},
+  {name:"Margarita",order:"Margarita on the rocks, salt",category:"tequila",glass:"coupe",abv:0.18,speed:90,odour:"med",portability:"low",flavour:{sour:3,sharp:1},sdu:1.3},
+  {name:"Rum & Coke",order:"Rum and coke, lime",category:"rum",glass:"highball",abv:0.12,speed:20,odour:"med",portability:"high",flavour:{sweet:2,smooth:1},sdu:1.1},
+  {name:"Lager Pint",order:"Pint of lager",category:"beer",glass:"pint",abv:0.05,speed:15,odour:"low",portability:"high",flavour:{clean:1,dry:1},sdu:1.4},
+  {name:"Glass of Red Wine",order:"Glass of house red",category:"wine",glass:"wine",abv:0.13,speed:15,odour:"med",portability:"low",flavour:{dry:2,smooth:1,bitter:1},sdu:1.2},
+  {name:"Aperol Spritz",order:"Aperol spritz",category:"aperitif",glass:"wine",abv:0.11,speed:60,odour:"low",portability:"high",flavour:{bitter:2,sour:1,clean:1},sdu:1.0},
+  {name:"Espresso Martini",order:"Espresso martini",category:"vodka",glass:"coupe",abv:0.18,speed:120,odour:"med",portability:"low",flavour:{bitter:2,sweet:1,smooth:1},sdu:1.3},
+  {name:"Negroni",order:"Negroni",category:"gin",glass:"rocks",abv:0.24,speed:60,odour:"med",portability:"low",flavour:{bitter:3,dry:1,smooth:1},sdu:1.3},
+  {name:"Moscow Mule",order:"Moscow mule, lots of lime",category:"vodka",glass:"highball",abv:0.10,speed:30,odour:"low",portability:"high",flavour:{sharp:2,sour:1,clean:1},sdu:1.1}
+];
+function flavourPrefVector(){
+  const f=state.profile.flavour, hi=v=>v/100*3, lo=v=>(100-v)/100*3;
+  return {sweet:lo(f.sweetDry),dry:hi(f.sweetDry),sour:lo(f.sourSharp),sharp:hi(f.sourSharp),
+          bitter:lo(f.bitterSmooth),smooth:hi(f.bitterSmooth),smoky:lo(f.smokyClean),clean:hi(f.smokyClean)};
+}
+function pubScore(d){
+  const u=flavourPrefVector(), p=pubState(); let s=0;
+  for(const k in d.flavour) s+=(u[k]||0)*d.flavour[k];      // weighted flavour match
+  if(p.context==='network'){ s+=d.odour==='low'?3:d.odour==='high'?-3:0; s+=d.abv<=0.13?1:0; }
+  if(p.context==='dance'){ s+=d.portability==='high'?3:-2; s+=(40-d.speed)/12; }
+  if(p.context==='vent'){ s+=(d.abv>=0.18?2:0)+(Object.keys(d.flavour).length>=3?1:0)-(d.speed<25?1:0); }
+  if(p.speed && d.speed>30) s-=100;                          // Speed Dial: bar makes it in <30s
+  s-=totals().bac*100*d.abv*6;                               // nudge to lower ABV as BAC climbs
+  if(state.session.target>=4) s-=d.abv*10;                   // aiming high → gentler serves
+  return s;
+}
+function pubRecommend(){
+  const bl=state.profile.blacklist.map(x=>x.toLowerCase());
+  let pool=PUB_MENU.filter(d=>{
+    if(bl.some(b=>d.category.includes(b)))return false;       // blacklist
+    if(state.profile.congener==='migraine'&&totals().sdu>=3&&/whisky|dark_rum|wine/.test(d.category))return false; // congener guard when pacing high
+    return true;
+  });
+  if(!pool.length)pool=PUB_MENU.slice();
+  pool.forEach(d=>d._s=pubScore(d));
+  return pool.sort((a,b)=>b._s-a._s);
+}
+
+defScreen('pub',(s)=>{
+  const p=pubState(); s.style.paddingTop='96px';
+  s.innerHTML=`<button class="btn ghost" style="width:auto;padding:8px 14px;min-height:40px" onclick="go('cross')">← Crossroads</button>
+    <div class="eyebrow spaced">Pub Paradigm</div><h2 class="display" style="font-size:34px">The Social Lubricant</h2><p class="lead">Full bar assumed. I'll pick the exact drink + write your order.</p>`;
+  const pace=el('div','card');
+  pace.innerHTML=`<h3 class="display" style="font-size:20px">⏱️ Pacing</h3>
+    <div class="grid g2" style="margin-top:8px">
+      <div class="stepper"><button onclick="stepDrinks(-1)">−</button><div class="val">${f1(totals().sdu)}<small>SDU IN</small></div><button onclick="stepPub()">+</button></div>
+      <div class="stepper"><button onclick="setPubMin(-15)">−</button><div class="val">${pubMins()}<small>MINS IN</small></div><button onclick="setPubMin(15)">+</button></div>
+    </div>`;
+  s.appendChild(pace);
+  const ctx=el('div','card'); ctx.innerHTML='<h3 class="display" style="font-size:20px">🎚️ Social Context</h3>';
+  const cg=el('div','grid'); PUB.contexts.forEach(([v,em,t,d])=>{const b=el('button','btn '+(p.context===v?'sel':''),`<div style="text-align:left;width:100%"><b>${em} ${t}</b><br><span class="small muted">${d}</span></div>`);b.style.minHeight='60px';b.onclick=()=>{p.context=v;buzz('tap');save();go('pub');};cg.appendChild(b);});
+  ctx.appendChild(cg);s.appendChild(ctx);
+  s.appendChild(moodSlider()); s.appendChild(targetScale());
+  const sd=el('label','btn',`<span>⚡ Speed Dial <span class="small muted">— drinks made in &lt;30s</span></span>`); sd.style.justifyContent='space-between';
+  const cb=el('input');cb.type='checkbox';cb.checked=p.speed;cb.onchange=()=>{p.speed=cb.checked;buzz('tap');save();go('pub');};sd.appendChild(cb);
+  s.appendChild(sd);
+  const gen=el('button','btn primary huge spaced','🍸 What should I order?'); gen.onclick=()=>{if(!p.context){toast('Pick a social context first.');return;}buzz('tap');sfx.pour();
+    const ranked=pubRecommend(); p.pick=ranked[0]; p.alts=ranked.slice(1,3); save();go('pub');};
+  s.appendChild(gen);
+  if(p.pick) s.appendChild(barOrderCard(p.pick,p.alts||[]));
+});
+function shoutLine(d){ return (d.order||d.name).toUpperCase()+'!'; }
+function barOrderCard(pick,alts){
+  const fam=famForCategory(pick.category); const c=el('div','card lit'); c.style.setProperty('--accent',ART_C[fam]);
+  c.innerHTML=`<div class="rec-head"><div class="rec-art">${drinkArt(pick.glass||'highball',fam,76)}</div>
+    <div><div class="badge" style="color:var(--accent)">Order this at the bar</div>
+    <h3 class="display" style="font-size:24px;margin:4px 0">"${pick.name}"</h3>
+    <span class="small muted">≈ ${f1(pick.sdu)} SDU · ${Math.round(pick.abv*100)}% · ready in ~${pick.speed}s</span></div></div>
+    <button class="btn primary spaced" id="shoutbtn">📢 SHOUT MODE</button>
+    <p class="tiny muted tac" style="margin-top:6px">Full-screen line to flash across a loud room.</p>
+    <hr><b class="small">METRONOME PACING</b><div id="metro"></div>
+    <hr><div class="card" style="margin:0"><b class="small" style="color:var(--teal)">HYDRATION NUDGE</b>
+    <p class="small muted">Pub's hot — one glass of tap water before this one.</p>
+    <button class="btn" style="margin-top:6px" onclick="logWater()">💧 Logged a water</button></div>
+    ${alts.length?`<hr><b class="small">OR, IF YOU FANCY</b><div class="grid g2" style="margin-top:8px">${alts.map(a=>`<div class="alt-pick">${drinkArt(a.glass||'highball',famForCategory(a.category),40)}<span class="small">${a.name}</span></div>`).join('')}</div>`:''}
+    <button class="btn primary spaced" onclick='logDrink({name:${JSON.stringify(pick.name)},ml:${Math.round(pick.sdu*14/(pick.abv*0.789))},abv:${pick.abv},fam:${JSON.stringify(fam)},dark:${/whisky|dark_rum|wine|rum/.test(pick.category)},base:"grain"});toast("Ordered & logged 🍸")'>Got it · log +1</button>`;
+  c.querySelector('#shoutbtn').onclick=()=>showShout(shoutLine(pick));
+  setTimeout(()=>renderMetro($('#metro',c)),20);
+  return c;
+}
+
+/* ---------- §12 THEKA — REAL PURCHASE ENGINE (seed catalog) ---------- */
+const THEKA_CATALOG=[
+  {brand:"Old Monk Rum",category:"dark_rum",abv:0.428,form:"screwcap",sizes:{quarter:220,half:430,full:820}},
+  {brand:"McDowell's No.1 Celebration Rum",category:"dark_rum",abv:0.428,form:"screwcap",sizes:{quarter:200,half:400,full:760}},
+  {brand:"Blenders Pride Whisky",category:"whisky",abv:0.428,form:"cork",sizes:{quarter:380,half:740,full:1450}},
+  {brand:"Royal Stag Whisky",category:"whisky",abv:0.428,form:"screwcap",sizes:{quarter:200,half:390,full:760}},
+  {brand:"Magic Moments Vodka",category:"vodka",abv:0.40,form:"screwcap",sizes:{quarter:230,half:450,full:880}},
+  {brand:"Romanov Vodka",category:"vodka",abv:0.40,form:"screwcap",sizes:{quarter:160,half:320,full:600}},
+  {brand:"Kingfisher Strong",category:"beer",abv:0.08,form:"can",sizes:{can:130,pint:160}},
+  {brand:"Sula Red Wine",category:"wine",abv:0.13,form:"cork",sizes:{full:750}}
+];
+const MIXERS=[{name:"Coca-Cola 500ml",price:40,for:["dark_rum","whisky"]},{name:"Sprite 500ml",price:40,for:["vodka"]},{name:"Soda 750ml",price:25,for:["whisky","vodka","gin"]},{name:"Tonic 300ml",price:60,for:["gin","vodka"]}];
+const ESSENTIALS={water:{name:"Water 1L",price:20},snack:{name:"Lay's Magic Masala (large)",price:20}};
+function thekaDarkAffinity(){ const f=state.profile.flavour; return (f.smokyClean<50?1:0)+(f.bitterSmooth>50?1:0)+(f.sweetDry>50?0.5:0); }
+function planTheka(budget,dest){
+  const water=ESSENTIALS.water, snack=ESSENTIALS.snack;
+  let remaining=budget-water.price-snack.price;
+  const bl=state.profile.blacklist.map(x=>x.toLowerCase());
+  let pool=THEKA_CATALOG.filter(x=>!bl.some(b=>x.category.includes(b)||x.brand.toLowerCase().includes(b)));
+  if(state.profile.congener==='migraine'&&state.session.target>=4) pool=pool.filter(x=>!/dark_rum|wine|whisky/.test(x.category)).concat(pool.filter(x=>/dark_rum|wine|whisky/.test(x.category)));
+  // destination shapes the form factor & size preference
+  const dark=thekaDarkAffinity()>=1.5;
+  function sizeFor(item){ const s=item.sizes;
+    if(dest==='solo') return s.quarter?['quarter',s.quarter]:s.half?['half',s.half]:s.can?['can',s.can]:Object.entries(s)[0];
+    if(dest==='terrace') return s.full?['full',s.full]:s.half?['half',s.half]:s.pint?['pint',s.pint]:Object.entries(s)[0];
+    return s.quarter?['quarter',s.quarter]:s.can?['can',s.can]:Object.entries(s)[0]; // car: small screwcaps
+  }
+  const ml={quarter:180,half:375,full:750,can:500,pint:330};
+  // honest sizing — cap by "where to land" + destination (never max-booze-per-rupee)
+  let maxSdu=[4,5,6,7,8][clamp(state.session.target,1,5)-1];
+  if(dest==='terrace')maxSdu=Math.max(maxSdu*2,budget/90); else if(dest==='solo')maxSdu=Math.max(3,maxSdu*0.6);
+  // rank brands by preference (dark vs clear affinity + destination form)
+  pool.sort((a,b)=>{ let sa=0,sb=0; const D=x=>/dark_rum|whisky/.test(x.category);
+    sa+=(D(a)===dark?2:0); sb+=(D(b)===dark?2:0);
+    if(dest==='car'){sa+=a.form==='screwcap'?2:0;sb+=b.form==='screwcap'?2:0;}
+    if(dest==='solo'){sa+=a.abv>=0.4?1:0;sb+=b.abv>=0.4?1:0;}
+    return sb-sa; });
+  const items=[]; let spend=0,sdu=0,primary=null,guard=0;
+  while(remaining>80 && sdu<maxSdu-1 && guard++<6){
+    let bought=false;
+    for(const item of pool){ const [sz,price]=sizeFor(item); const dsdu=sduFromVolume(ml[sz]||180,item.abv);
+      if(price<=remaining && dsdu<=maxSdu-sdu+2){
+        items.push({n:`${item.brand} (${sz}/${ml[sz]||'?'}ml)`,p:price,cat:item.category,brand:item.brand}); spend+=price; remaining-=price; sdu+=dsdu;
+        if(!primary)primary=item;
+        const mx=MIXERS.find(m=>m.for.includes(item.category)&&m.price<=remaining);
+        if(mx && item.category!=='beer'){items.push({n:mx.name,p:mx.price});spend+=mx.price;remaining-=mx.price;}
+        bought=true; break;
+      }}
+    if(!bought||items.filter(i=>i.cat).length>=4)break;
+  }
+  if(!primary){ // budget too tight — smallest affordable
+    for(const item of pool){const [sz,price]=sizeFor(item); if(price<=remaining){items.push({n:`${item.brand} (${sz})`,p:price,cat:item.category,brand:item.brand});spend+=price;remaining-=price;sdu+=sduFromVolume(ml[sz]||180,item.abv);primary=item;break;}}
+  }
+  items.push({n:water.name,p:water.price,built:true}); items.push({n:snack.name,p:snack.price,built:true}); spend+=water.price+snack.price;
+  if(sdu>12){items.push({n:water.name,p:water.price,built:true});spend+=water.price;}
+  if(sdu>16){items.push({n:snack.name,p:snack.price,built:true});spend+=snack.price;}
+  const change=budget-spend;
+  const sub=primary?THEKA_CATALOG.find(x=>x.category===primary.category&&x.brand!==primary.brand):null;
+  const morning=sdu<=4?'mild, if you finish the water':sdu<=8?'manageable — keep sipping water':'rough unless you pace + hydrate hard';
+  return {items,spend,change,sdu:Math.round(sdu*10)/10,morning,primary,sub:sub?sub.brand:null};
+}
+function thekaPlanCard(p){
+  const fam=p.primary?famForCategory(p.primary.category):'purple'; const c=el('div','card lit'); c.style.setProperty('--accent',ART_C[fam]);
+  c.innerHTML=`<div class="rec-head"><div class="rec-art">${drinkArt('bottle',fam,80)}</div>
+    <div><div class="badge" style="color:var(--accent)">Theka Purchase Planner</div>
+    <div class="small" style="margin-top:6px"><b>BUDGET ₹${state.session._theka.budget}</b><br>CHANGE BACK <b style="color:var(--teal)">₹${p.change}</b></div></div></div>
+    <hr><b class="small">BUY THESE EXACT ITEMS</b>
+    <div style="margin:8px 0">${p.items.map((i,n)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--hair2)">
+      <span class="small">${n+1}. ${i.n} ${i.built?'<span style="color:var(--teal)">← built in</span>':''}</span><span class="small mono">₹${i.p}</span></div>`).join('')}</div>
+    ${p.sub?`<div class="small muted">↪ If out of stock, ask for: <b>${p.sub}</b></div>`:''}
+    <hr><b class="small">WHAT THIS ACTUALLY IS</b>
+    <p class="small muted" style="margin:6px 0">≈ <b style="color:var(--accent)">${p.sdu} standard drinks</b> across the group. Hydration & a snack packed in (food slows absorption). Predicted morning: <b>${p.morning}</b>.</p>
+    <button class="btn primary spaced" onclick="toast('Basket locked 🧾')">Looks right</button>`;
+  return c;
+}
+
+/* ---------- §10 HOME recipe card — now illustrated ---------- */
+function recipeCard(r){
+  const fam=HOME.bases.find(x=>x[0]===r.base)?HOME.bases.find(x=>x[0]===r.base)[2]:'teal';
+  const c=el('div','card lit'); c.style.setProperty('--accent',ART_C[fam]);
+  c.innerHTML=`<div class="rec-head"><div class="rec-art">${drinkArt(glassForHome(r),fam,76)}</div>
+    <div><div class="badge" style="color:var(--accent)">Recipe</div><h3 class="display" style="font-size:23px;margin:4px 0">${r.name}</h3></div></div>
+    ${propBar('Mixer',r.mixPct)}${propBar(r.base,r.spiritPct)}${propBar(r.accent+' squeeze',r.accPct)}
+    <hr><div class="small"><b>INSTRUCTIONS</b><ol style="padding-left:18px;margin:8px 0">${r.steps.map(x=>`<li style="margin:5px 0">${x}</li>`).join('')}</ol></div>
+    <hr><div class="small"><b>WHY THIS WORKS</b><p class="muted" style="margin:6px 0">${r.why}</p><p style="color:var(--teal)">${r.stop}</p></div>
+    <div class="btn-row spaced">
+      <button class="btn primary" onclick='logDrink(${JSON.stringify(r.drink).replace(/"/g,"&quot;")});toast("Logged 🥃")'>Made it · log +1</button>
+      <button class="btn" id="remix">🔀 Remix</button></div>
+    <p class="tiny muted tac spaced">Tip: give the phone a shake to re-roll.</p>`;
+  setTimeout(()=>{$$('.prop .fill',c).forEach(f=>f.style.width=f.dataset.w+'%');},50);
+  const rx=()=>{buzz('heavy');sfx.fizz();homeState().recipe=makeRecipe();save();go('home');};
+  c.querySelector('#remix').onclick=rx; enableShakeRemix(rx);
+  return c;
+}
+
+/* ---------- §4/§15 STRAVA LAYER — badges, activities, stats, streaks ---------- */
+const BADGES={
+  dd:{emoji:'🦸',name:'Designated Legend',desc:'A fully sober night — MVP energy.'},
+  hydration:{emoji:'💧',name:'Hydration Hero',desc:'At least one water per drink.'},
+  smooth:{emoji:'😎',name:'Smooth Operator',desc:'Woke up with a hangover under 25.'},
+  pacer:{emoji:'🎯',name:'Pacer',desc:'Held a safe cadence all night.'},
+  lasttrain:{emoji:'🚂',name:'Last Train Home',desc:'Left while still in good shape.'},
+  comeback:{emoji:'🌅',name:'Comeback Kid',desc:'Hydrated hard — a clean recovery.'}
+};
+// PRINCIPLE: badges reward moderation, hydration, pacing & getting home — never volume.
+function computeBadges(a){ const out=[];
+  if(a.drinks===0) out.push('dd');
+  if(a.drinks>=2 && a.ratio>=1) out.push('hydration');
+  if(a.drinks>=2 && a.hangover<25) out.push('smooth');
+  if(a.drinks>=3 && a.minGapMin>=35) out.push('pacer');
+  if(a.drinks>=1 && a.exitBac<0.05) out.push('lasttrain');
+  if(a.drinks>=1 && a.water>=3 && a.hangover<40) out.push('comeback');
+  return out;
+}
+function buildActivity(){
+  const t=totals(), s=state.session;
+  const gaps=[]; for(let i=1;i<s.drinks.length;i++)gaps.push((s.drinks[i].t-s.drinks[i-1].t)/60000);
+  const Hs=hangoverScore({sdu:t.sdu,darkSdu:t.darkSdu,water:t.water,sensitivity:state.profile.congener,food:s.food});
+  const a={ id:'act'+Date.now(), date:s.archivedAt||Date.now(), location:s.location, paradigm:s.paradigm,
+    drinks:s.drinks.length, sdu:Math.round(t.sdu*10)/10, durationH:Math.round(t.hours*10)/10,
+    water:t.water, ratio:s.drinks.length?Math.round(t.water/s.drinks.length*100)/100:1,
+    hangover:Hs, exitBac:Math.round(t.bac*1000)/1000, minGapMin:gaps.length?Math.round(Math.min(...gaps)):999,
+    moodArc:s.drinks.map(d=>d.mood||5), title:autoTitle(t) };
+  a.badges=computeBadges(a); return a;
+}
+function saveActivity(){ if(!Array.isArray(state.history))state.history=[];
+  if(state.session._activityId) return state.history.find(x=>x.id===state.session._activityId);
+  const a=buildActivity(); state.history.unshift(a); state.session._activityId=a.id; save(); return a; }
+
+function animateNum(elm,to,{dur=900,dec=0,suffix='',prefix=''}={}){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){elm.textContent=prefix+(+to).toFixed(dec)+suffix;return;}
+  const start=performance.now();
+  (function step(now){ const p=clamp((now-start)/dur,0,1),e=1-Math.pow(1-p,3);
+    elm.textContent=prefix+((to)*e).toFixed(dec)+suffix; if(p<1)requestAnimationFrame(step); })(start);
+}
+function miniBars(vals,color){ if(!vals.length)return '<p class="tiny muted">No data yet.</p>';
+  const max=Math.max(...vals,1),W=300,H=80,n=vals.length,gap=W/n,bw=gap*0.6;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%">${vals.map((v,i)=>{const h=v/max*(H-14);
+    return `<rect x="${(i*gap+gap*0.2).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${color}" opacity=".85"><animate attributeName="height" from="0" to="${h.toFixed(1)}" dur="0.7s" begin="${(i*0.05).toFixed(2)}s" fill="freeze"/><animate attributeName="y" from="${H}" to="${(H-h).toFixed(1)}" dur="0.7s" begin="${(i*0.05).toFixed(2)}s" fill="freeze"/></rect>`;}).join('')}</svg>`;
+}
+function miniLine(vals,color){ if(vals.length<2)return '<p class="tiny muted">Need a couple of nights for a trend.</p>';
+  const max=Math.max(...vals,1),min=Math.min(...vals,0),W=300,H=80,n=vals.length;
+  const pts=vals.map((v,i)=>[i/(n-1)*W,(H-10)-((v-min)/((max-min)||1))*(H-20)]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%"><path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" style="stroke-dasharray:600;stroke-dashoffset:600"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="1.1s" fill="freeze"/></path>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${color}"/>`).join('')}</svg>`;
+}
+defScreen('profile',(s)=>{
+  s.style.paddingTop=state.session.active?'96px':'8px';
+  const H=Array.isArray(state.history)?state.history:[];
+  s.innerHTML=`<button class="btn ghost" style="width:auto;padding:8px 14px;min-height:40px" onclick="go('cross')">← Back</button>
+    <div class="eyebrow spaced">Your activity</div><h2 class="display" style="font-size:34px">The Training Log</h2>
+    <p class="lead">Every night, tracked. Bragging rights for pacing, hydration & getting home — never volume.</p>`;
+  const nights=H.length, avgRatio=nights?H.reduce((a,b)=>a+b.ratio,0)/nights:0,
+    avgHang=nights?Math.round(H.reduce((a,b)=>a+b.hangover,0)/nights):0,
+    longestGap=nights?Math.max(...H.map(a=>a.minGapMin===999?0:a.minGapMin||0)):0;
+  const stat=el('div','card lit'); stat.innerHTML=`<div class="grid g2 tac" style="gap:16px">
+    <div><div class="display stat-n" data-to="${nights}" style="font-size:40px">0</div><div class="tiny muted">nights logged</div></div>
+    <div><div class="display stat-n" data-to="${avgRatio}" data-dec="2" style="font-size:40px;color:var(--teal)">0</div><div class="tiny muted">avg hydration ratio</div></div>
+    <div><div class="display stat-n" data-to="${avgHang}" style="font-size:40px;color:var(--amber)">0</div><div class="tiny muted">avg hangover</div></div>
+    <div><div class="display stat-n" data-to="${longestGap}" data-suffix="m" style="font-size:40px">0</div><div class="tiny muted">longest pacing gap</div></div></div>`;
+  s.appendChild(stat);
+  s.appendChild(streakCard(H));
+  if(nights){ const last=H.slice(0,8).slice().reverse();
+    const ch=el('div','card'); ch.innerHTML=`<h3 class="display" style="font-size:18px">Units / night</h3>${miniBars(last.map(a=>a.sdu),ART_C.amber)}
+      <h3 class="display" style="font-size:18px;margin-top:14px">Hydration ratio trend ↑ better</h3>${miniLine(last.map(a=>a.ratio),ART_C.teal)}`;
+    s.appendChild(ch); }
+  const earned=new Set(); H.forEach(a=>(a.badges||[]).forEach(b=>earned.add(b)));
+  const bw=el('div','card'); bw.innerHTML='<h3 class="display" style="font-size:18px">Achievements</h3>';
+  const bg=el('div','grid g3'); bg.style.marginTop='8px'; Object.entries(BADGES).forEach(([k,b])=>{const got=earned.has(k);
+    const d=el('div','chip'+(got?' sel':'')); d.style.opacity=got?1:.4; d.innerHTML=`<span class="em">${b.emoji}</span><span class="tiny">${b.name}</span>`; d.onclick=()=>toast(b.desc); bg.appendChild(d);});
+  bw.appendChild(bg); s.appendChild(bw);
+  if(!nights){ s.appendChild(el('div','card','<p class="muted tac">No nights yet. Lock one in and it lands here as an activity card.</p>')); }
+  else { const hc=el('div'); hc.innerHTML='<h3 class="display" style="font-size:18px;margin:16px 0 4px">Recent activities</h3>'; H.slice(0,12).forEach(a=>hc.appendChild(activityCard(a))); s.appendChild(hc); }
+  setTimeout(()=>$$('.stat-n',s).forEach(e=>animateNum(e,+e.dataset.to,{dec:+(e.dataset.dec||0),suffix:e.dataset.suffix||''})),60);
+});
+function activityCard(a){ const c=el('div','card'); c.style.padding='14px';
+  c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>${new Date(a.date).toLocaleDateString([], {day:'numeric',month:'short'})} · ${a.paradigm||a.location}</b><span class="badge" style="color:var(--accent)">Hₛ ${a.hangover}</span></div>
+    <div class="small muted" style="margin:6px 0">${a.title}</div>
+    <div class="act-stats">🥃 ${a.sdu} SDU&nbsp;&nbsp; 💧 ${a.water}&nbsp;&nbsp; ⏱ ${a.durationH}h&nbsp;&nbsp; 📈 ${a.ratio} ratio</div>
+    ${(a.badges||[]).length?`<div style="margin-top:8px">${a.badges.map(b=>`<span class="pill sel" style="font-size:11px">${BADGES[b].emoji} ${BADGES[b].name}</span>`).join('')}</div>`:''}`;
+  return c;
+}
+function streakCard(H){ let hyd=0,pace=0;
+  for(const a of H){ if(a.ratio>=1)hyd++; else break; }
+  for(const a of H){ if((a.minGapMin||0)>=35||a.drinks<3)pace++; else break; }
+  const c=el('div','card'); c.innerHTML=`<div class="grid g2 tac">
+    <div><div class="display" style="font-size:30px;color:var(--teal)">💧 ${hyd}</div><div class="tiny muted">hydration streak</div></div>
+    <div><div class="display" style="font-size:30px;color:var(--amber)">🎯 ${pace}</div><div class="tiny muted">well-paced streak</div></div></div>`;
+  return c;
+}
+
+/* ---------- §14 GROUP — add a HEALTHY leaderboard to the output ---------- */
+function groupOutput(mode){
+  const wrap=el('div'); const party=state.session.party;
+  const drinkers=party.filter(f=>!f.role), nond=party.filter(f=>f.role==='nondrinker'), tapped=party.filter(f=>f.role==='tapped');
+  const sour=drinkers.filter(f=>f.flavour[1]>60).length;
+  const c=el('div','card lit');
+  if(mode===0){
+    c.innerHTML=`<div class="rec-head"><div class="rec-art">${drinkArt('pitcher','purple',64)}</div><div>
+      <div class="badge" style="color:var(--accent)">Shared recipe</div><h3 class="display" style="font-size:22px;margin:4px 0">The Round Table Pitcher</h3></div></div>
+      <p class="small">🍹 <b>Long Island Iced Tea pitcher</b>${sour?`, <b>extra lime</b> for ${sour} sour-leaning ${sour>1?'palates':'palate'}`:''} — serves ${drinkers.length}.</p>
+      ${nond.length?`<p class="small" style="color:var(--teal)">🧃 Plus a <b>teal citrus-mint mocktail jug</b> for ${nond.map(f=>f.name).join(', ')}.</p>`:''}
+      ${tapped.length?`<p class="small muted">😵 ${tapped.map(f=>f.name).join(', ')} tapped out — water + a snack, no pour.</p>`:''}
+      <p class="tiny muted spaced">Big jug of water on the table. Everyone pours their own — pacing stays personal.</p>`;
+  } else {
+    const pool=drinkers.length*600;
+    c.innerHTML=`<div class="rec-head"><div class="rec-art">${drinkArt('bottle','amber',64)}</div><div>
+      <div class="badge" style="color:var(--accent)">Theka pool</div><h3 class="display" style="font-size:22px;margin:4px 0">Cash Pool ₹${pool}</h3></div></div>
+      <p class="small">${drinkers.length} drinkers × ₹600. Suggested run:</p>
+      <ul class="small" style="padding-left:18px"><li>1 × 750ml Blenders Pride</li><li>1 × Sprite 2L + 2 × Thums Up 2L</li><li>2 × ice bags</li>
+      <li style="color:var(--teal)">Water (2 × 1L) + snacks — built in</li>${nond.length?'<li style="color:var(--teal)">1 × cranberry + soda mocktail jug</li>':''}</ul>
+      <p class="tiny muted">≈ ${f1(drinkers.length*4)} standard drinks across the group, hydration included.</p>`;
+  }
+  wrap.appendChild(c);
+  // healthy leaderboard — ranks CONTROL, not consumption
+  const board=party.map(f=>{ let score = f.role==='nondrinker'?100 : f.role==='tapped'?5 : (10-f.intox)*9+10;
+    return {name:f.name, score, tag:f.role==='nondrinker'?'sober legend':f.role==='tapped'?'needs water':f.intox<=3?'in control':f.intox<=6?'cruising':'pace down'}; })
+    .sort((a,b)=>b.score-a.score);
+  const lb=el('div','card'); lb.innerHTML=`<h3 class="display" style="font-size:18px">🏆 Party Leaderboard</h3><p class="tiny muted">Ranked by who's most in control — never by who drank most.</p>`;
+  board.forEach((b,i)=>{ const row=el('div'); row.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair2)';
+    row.innerHTML=`<span class="small"><b>${i+1}.</b> ${i===0?'👑 ':''}${b.name}</span><span class="small ${b.tag==='pace down'||b.tag==='needs water'?'':'muted'}" style="${b.tag==='pace down'||b.tag==='needs water'?'color:var(--amber)':''}">${b.tag}</span>`; lb.appendChild(row); });
+  wrap.appendChild(lb);
+  return wrap;
+}
+
+/* ---------- §16 MORNING REPORT — Strava-summary styled, saves the activity ---------- */
+function morningReport(s){
+  document.body.dataset.mode='morning'; s.style.paddingTop='20px';
+  const a=saveActivity();                              // archive the night as an activity
+  const t=totals(); const Hs=a.hangover; const band=hangoverBand(Hs);
+  s.innerHTML=`<p class="eyebrow">⚠ The Morning After Report · Activity saved</p>
+    <div class="tac" style="margin:10px 0 16px">
+      <div class="neon morn-score" data-to="${Hs}" style="font-size:84px;color:var(--accent)">0</div>
+      <div class="badge" style="border:1px solid var(--accent);color:var(--accent)">${band.tag}</div>
+      <h2 class="display" style="font-size:30px;margin-top:8px">${band.name}</h2>
+      <p class="small muted" style="margin-top:4px">${a.title}</p>
+    </div>`;
+  // Strava-style stat strip
+  const strip=el('div','card lit'); strip.innerHTML=`<div class="grid g2 tac" style="gap:12px">
+    <div><div class="display" style="font-size:26px">${a.sdu}</div><div class="tiny muted">standard drinks</div></div>
+    <div><div class="display" style="font-size:26px;color:var(--teal)">${a.water}</div><div class="tiny muted">waters · ratio ${a.ratio}</div></div>
+    <div><div class="display" style="font-size:26px">${a.durationH}h</div><div class="tiny muted">duration</div></div>
+    <div><div class="display" style="font-size:26px">${a.minGapMin===999?'—':a.minGapMin+'m'}</div><div class="tiny muted">tightest gap</div></div></div>`;
+  s.appendChild(strip);
+  // badges earned (with unlock glow)
+  if(a.badges.length){ const bc=el('div','card'); bc.innerHTML='<b class="small">🏅 BADGES EARNED TONIGHT</b>';
+    const bg=el('div','grid g3'); bg.style.marginTop='8px'; a.badges.forEach((k,i)=>{const b=BADGES[k];const d=el('div','chip sel badge-pop');d.style.animationDelay=(i*0.12)+'s';d.innerHTML=`<span class="em">${b.emoji}</span><span class="tiny">${b.name}</span>`;d.onclick=()=>toast(b.desc);bg.appendChild(d);});
+    bc.appendChild(bg); s.appendChild(bc); setTimeout(()=>buzz('confirm'),300); sfx.chime(); }
+  const diag=el('div','card'); diag.innerHTML=`<b class="small">DIAGNOSIS</b><p class="small muted">${diagnose(t,band)}</p>`; s.appendChild(diag);
+  const feel=feelings(t); const fc=el('div','card'); fc.innerHTML=`<b class="small">WHAT YOUR BODY IS FEELING</b><ul class="small muted" style="padding-left:18px;margin:8px 0">${feel.map(x=>`<li style="margin:4px 0">${x}</li>`).join('')}</ul>`; s.appendChild(fc);
+  const rc=el('div','card lit'); rc.innerHTML=`<b class="small">IMMEDIATE RECOVERY PROTOCOL</b>${recovery(t)}`; s.appendChild(rc);
+  s.appendChild(shameArchive());
+  s.appendChild(el('button','btn primary spaced','📸 Make tonight\'s Night Card')).onclick=()=>makeNightCard(t,band,Hs);
+  s.appendChild(el('button','btn','📊 See my stats & badges')).onclick=()=>go('profile');
+  s.appendChild(el('button','btn','🚕 Last Call / get home')).onclick=openLastCall;
+  s.appendChild(el('button','btn ghost spaced','☀️ New day — exit dim mode')).onclick=()=>{document.body.dataset.mode='';go('cross');};
+  s.appendChild(el('button','btn danger','🗑️ Start fresh / wipe tonight')).onclick=()=>{if(confirm('Wipe tonight? Your history & Flavour DNA stay.')){document.body.dataset.mode='';wipeNight();}};
+  setTimeout(()=>{const sc=$('.morn-score',s);if(sc)animateNum(sc,Hs,{dur:1200});},80);
+}
+
+/* ---------- migrations + boot (v2) ---------- */
+function defaultState(){return{
+  paradigm:null, history:[],
+  profile:{ done:false, flavour:{sweetDry:50,sourSharp:50,bitterSmooth:50,smokyClean:50}, picks:[], blacklist:[], congener:'normal', weightKg:70, sex:'male', comfort:[] },
+  session:{ active:false, start:0, paradigm:null, location:'home', mood:5, target:2, context:null, drinks:[], waters:0, food:false, lastDrink:null, party:[], sober:false, archived:false },
+  settings:{ haptics:true, sound:false }
+};}
+function boot(){
+  if(location.search.includes('test')){ runTests(); document.title='TESTS — see console'; }
+  if(!Array.isArray(state.history)) state.history=[];           // migrate v1 saves
+  if(!('paradigm' in state)) state.paradigm=state.session.paradigm||null;
+  if(!state.profile.done){ go('splash'); }
+  else if(state.session.archived){ go('night'); }
+  else { go('cross'); }
+  refreshUI();
+}
+</script>
+</body>
+</html>
